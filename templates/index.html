@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApplyTrack | Internship Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .sidebar-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .user-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #182235;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #64748b;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .logout-form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #dc2626;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .logout-btn:focus-visible {
+            outline: 2px solid #4f46e5;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="#dashboardSection" class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="5" y="4" width="14" height="17" rx="2"/>
+                        <rect x="9" y="2" width="6" height="4" rx="1"/>
+                        <path d="m9 13 2 2 4-4"/>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <span class="brand-name">ApplyTrack</span>
+                    <span class="brand-subtitle">Career Tracker</span>
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <p class="nav-label">WORKSPACE</p>
+
+                <a href="#dashboardSection" class="nav-link active"
+                    aria-current="location">
+
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="#applicationsSection" class="nav-link">
+
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="3" y="7" width="18" height="14" rx="2"/>
+                        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        <path d="M3 13h18"/>
+                        <path d="M10 13v2h4v-2"/>
+                    </svg>
+
+                    <span>My Applications</span>
+
+                </a>
+
+                <a href="#addApplicationSection" class="nav-link">
+
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 8v8"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+
+                    <span>Add Application</span>
+
+                </a>
+
+                <a href="#analyticsSection" class="nav-link">
+
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M3 3v18h18"/>
+                        <path d="M8 16v-5"/>
+                        <path d="M13 16V7"/>
+                        <path d="M18 16V4"/>
+                    </svg>
+
+                    <span>Analytics</span>
+
+                </a>
+
+            </nav>
+
+            <!-- User Profile and Logout -->
+
+            <div class="sidebar-footer">
+
+                <div class="user-profile">
+
+                    <div class="user-avatar" aria-hidden="true">
+                        {% set name_parts = user.full_name.split() %}
+                        {% if name_parts | length >= 2 %}
+                            {{ (name_parts[0][0] ~ name_parts[1][0]) | upper }}
+                        {% elif name_parts | length == 1 %}
+                            {{ name_parts[0][:2] | upper }}
+                        {% else %}
+                            U
+                        {% endif %}
+                    </div>
+
+                    <div class="user-details">
+
+                        <p class="user-name" title="{{ user.full_name }}">
+                            {{ user.full_name }}
+                        </p>
+
+                        <p class="user-email" title="{{ user.email }}">
+                            {{ user.email }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form action="/logout" method="post" class="logout-form">
+
+                    <button type="submit" class="logout-btn">
+
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M10 17l5-5-5-5"/>
+                            <path d="M15 12H3"/>
+                            <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                        </svg>
+
+                        <span>Log Out</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+            id="sidebarOverlay"
+            aria-hidden="true"
+            hidden>
+        </div>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Page Header -->
+
+            <header class="page-header" id="dashboardSection">
+
+                <div class="header-left">
+
+                    <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                        hidden>
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 6h16"/>
+                            <path d="M4 12h16"/>
+                            <path d="M4 18h16"/>
+                        </svg>
+
+                    </button>
+
+                    <div class="header-content">
+                        <h1>Dashboard</h1>
+                        <p>Here's an overview of your career journey.</p>
+                    </div>
+
+                </div>
+
+                <a href="#addApplicationSection"
+                    class="primary-btn header-add-btn">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+
+                    <span>Add Application</span>
+
+                </a>
+
+            </header>
+
+            <!-- Dashboard Statistics -->
+
+            <section class="dashboard" aria-label="Dashboard statistics">
+
+                <div class="stat-card stat-total">
+
+                    <div class="stat-icon icon-total">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <path d="M3 13h18"/>
+                            <path d="M10 13v2h4v-2"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="stat-content">
+                        <p class="stat-label">Total Applications</p>
+                        <h2 class="stat-value" id="totalCount">0</h2>
+                    </div>
+
+                    <div class="stat-footer">
+                        <p class="stat-description">All tracked applications</p>
+                    </div>
+
+                </div>
+
+                <div class="stat-card stat-interview">
+
+                    <div class="stat-icon icon-interview">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M16 3v4"/>
+                            <path d="M8 3v4"/>
+                            <path d="M3 10h18"/>
+                            <path d="M8 14h2"/>
+                            <path d="M14 14h2"/>
+                            <path d="M8 17h2"/>
+                            <path d="M14 17h2"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="stat-content">
+                        <p class="stat-label">Interviews</p>
+                        <h2 class="stat-value" id="interviewCount">0</h2>
+                    </div>
+
+                    <div class="stat-footer">
+                        <p class="stat-description">Currently at interview stage</p>
+                    </div>
+
+                </div>
+
+                <div class="stat-card stat-selected">
+
+                    <div class="stat-icon icon-selected">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m8 12 3 3 5-6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="stat-content">
+                        <p class="stat-label">Selected</p>
+                        <h2 class="stat-value" id="selectedCount">0</h2>
+                    </div>
+
+                    <div class="stat-footer">
+                        <p class="stat-description">Successful applications</p>
+                    </div>
+
+                </div>
+
+                <div class="stat-card stat-rejected">
+
+                    <div class="stat-icon icon-rejected">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m9 9 6 6"/>
+                            <path d="m15 9-6 6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="stat-content">
+                        <p class="stat-label">Rejected</p>
+                        <h2 class="stat-value" id="rejectedCount">0</h2>
+                    </div>
+
+                    <div class="stat-footer">
+                        <p class="stat-description">Unsuccessful applications</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Application Status Overview -->
+
+            <section class="panel" id="statusSection">
+
+                <h2>Application Status Overview</h2>
+
+                <div class="status-grid" id="statusOverview"></div>
+
+            </section>
+
+            <!-- Application Analytics -->
+
+            <section class="panel analytics-panel" id="analyticsSection">
+
+                <div class="analytics-header">
+
+                    <div class="analytics-heading">
+
+                        <h2>Application Analytics</h2>
+
+                        <p class="analytics-description">
+                            Understand your application performance and career progress.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="charts-grid">
+
+                    <!-- Doughnut Chart -->
+
+                    <div class="chart-card doughnut-card">
+
+                        <div class="chart-header">
+
+                            <div class="chart-heading">
+
+                                <h3>Status Distribution</h3>
+
+                                <p class="chart-description">
+                                    Breakdown of your applications
+                                </p>
+
+                            </div>
+
+                            <div class="chart-icon">
+
+                                <svg width="22" height="22" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/>
+                                    <path d="M12 2v10h10A10 10 0 0 0 12 2Z"/>
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <div class="chart-container doughnut-container">
+
+                            <canvas id="statusDoughnutChart"
+                                role="img"
+                                aria-label="Application status distribution chart">
+                            </canvas>
+
+                        </div>
+
+                        <div class="chart-legend"
+                            id="statusChartLegend"
+                            aria-label="Application status counts"
+                            hidden>
+                        </div>
+
+                    </div>
+
+                    <!-- Bar Chart -->
+
+                    <div class="chart-card bar-card">
+
+                        <div class="chart-header">
+
+                            <div class="chart-heading">
+
+                                <h3>Status Comparison</h3>
+
+                                <p class="chart-description">
+                                    Compare application stages
+                                </p>
+
+                            </div>
+
+                            <div class="chart-icon">
+
+                                <svg width="22" height="22" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 3v18h18"/>
+                                    <path d="M8 16v-5"/>
+                                    <path d="M13 16V7"/>
+                                    <path d="M18 16V4"/>
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <div class="chart-container bar-container">
+
+                            <canvas id="statusBarChart"
+                                role="img"
+                                aria-label="Application status comparison chart">
+                            </canvas>
+
+                        </div>
+
+                        <div class="chart-footer">
+
+                            <p>
+                                Track your progress across all five application stages.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Selection Rate -->
+
+                <div class="selection-rate-card">
+
+                    <div class="selection-rate-header">
+
+                        <div class="selection-rate-info">
+
+                            <div class="selection-rate-icon">
+
+                                <svg width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <circle cx="12" cy="12" r="1"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="selection-rate-heading">
+
+                                <h3>Selection Rate</h3>
+
+                                <p class="selection-rate-description">
+                                    Percentage of successful applications
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <h2 class="selection-rate-value" id="selectionRate">
+                            0%
+                        </h2>
+
+                    </div>
+
+                    <div class="selection-rate-body">
+
+                        <div class="selection-progress"
+                            id="selectionProgress"
+                            role="progressbar"
+                            aria-label="Application selection rate"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0">
+
+                            <div class="selection-progress-fill"
+                                id="selectionProgressFill">
+                            </div>
+
+                        </div>
+
+                        <div class="selection-rate-footer">
+
+                            <p id="selectionRateText">
+                                0 out of 0 applications selected
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Applications -->
+
+            <section class="panel" id="recentSection">
+
+                <h2>Recent Applications</h2>
+
+                <div id="recentApplications"></div>
+
+            </section>
+
+            <!-- Add Application Form -->
+
+            <section class="panel form-panel"
+                id="addApplicationSection"
+                aria-labelledby="addApplicationTitle">
+
+                <div class="form-header">
+
+                    <div class="form-header-icon">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <path d="M12 11v6"/>
+                            <path d="M9 14h6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="form-heading">
+
+                        <h2 id="addApplicationTitle">
+                            Add New Application
+                        </h2>
+
+                        <p class="form-description">
+                            Track a new opportunity in your career journey.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form id="applicationForm" class="application-form">
+
+                    <div class="form-section-heading">
+
+                        <h3>Application Details</h3>
+
+                        <p class="required-note">
+                            Fields marked with
+                            <span class="required-mark">*</span>
+                            are required.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- Company Name -->
+
+                        <div class="form-group">
+
+                            <label for="company" class="form-label">
+                                Company Name
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="4" y="3" width="16" height="18" rx="2"/>
+                                    <path d="M9 21v-4h6v4"/>
+                                    <path d="M8 7h2"/>
+                                    <path d="M14 7h2"/>
+                                    <path d="M8 12h2"/>
+                                    <path d="M14 12h2"/>
+                                </svg>
+
+                                <input type="text"
+                                    id="company"
+                                    class="form-input"
+                                    placeholder="e.g. Google"
+                                    aria-describedby="companyError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="companyError" hidden></p>
+
+                        </div>
+
+                        <!-- Job Role -->
+
+                        <div class="form-group">
+
+                            <label for="role" class="form-label">
+                                Job Role
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    <path d="M3 13h18"/>
+                                </svg>
+
+                                <input type="text"
+                                    id="role"
+                                    class="form-input"
+                                    placeholder="e.g. Frontend Developer"
+                                    aria-describedby="roleError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="roleError" hidden></p>
+
+                        </div>
+
+                        <!-- Location -->
+
+                        <div class="form-group">
+
+                            <label for="location" class="form-label">
+                                Location
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+
+                                <input type="text"
+                                    id="location"
+                                    class="form-input"
+                                    placeholder="e.g. Mumbai or Remote"
+                                    aria-describedby="locationError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="locationError" hidden></p>
+
+                        </div>
+
+                        <!-- Stipend -->
+
+                        <div class="form-group">
+
+                            <label for="stipend" class="form-label">
+                                Stipend (₹)
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M6 3h12"/>
+                                    <path d="M6 8h12"/>
+                                    <path d="M6 3c10 0 10 10 0 10l10 8"/>
+                                </svg>
+
+                                <input type="number"
+                                    id="stipend"
+                                    class="form-input"
+                                    min="0"
+                                    step="1"
+                                    placeholder="e.g. 15000"
+                                    aria-describedby="stipendError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="stipendError" hidden></p>
+
+                        </div>
+
+                        <!-- Applied Date -->
+
+                        <div class="form-group">
+
+                            <label for="appliedDate" class="form-label">
+                                Applied Date
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper date-input-wrapper">
+
+                                <input type="date"
+                                    id="appliedDate"
+                                    class="form-input"
+                                    title="Applied Date"
+                                    aria-describedby="appliedDateError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="appliedDateError" hidden></p>
+
+                        </div>
+
+                        <!-- Notes -->
+
+                        <div class="form-group form-group-full">
+
+                            <label for="notes" class="form-label">
+                                Application Notes
+                                <span class="optional-label">(Optional)</span>
+                            </label>
+
+                            <textarea id="notes"
+                                class="notes-input form-textarea"
+                                rows="4"
+                                placeholder="Add important details, interview information or follow-up reminders..."></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                            class="form-submit-btn"
+                            id="addApplicationButton">
+
+                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round"
+                                aria-hidden="true">
+                                <path d="M12 5v14"/>
+                                <path d="M5 12h14"/>
+                            </svg>
+
+                            <span class="button-text">
+                                Add Application
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p class="message form-message"
+                    id="message"
+                    aria-live="polite"
+                    aria-atomic="true"></p>
+
+            </section>
+
+            <!-- Edit Application Form -->
+
+            <section class="panel form-panel"
+                id="editPanel"
+                aria-labelledby="editApplicationTitle">
+
+                <div class="form-header">
+
+                    <div class="form-header-icon">
+
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="m16 5 3 3"/>
+                            <path d="m9 15 1-4 8-8a2.1 2.1 0 0 1 3 3l-8 8-4 1Z"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="form-heading">
+
+                        <h2 id="editApplicationTitle">
+                            Edit Application
+                        </h2>
+
+                        <p class="form-description">
+                            Update your existing application details.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form id="editForm" class="application-form">
+
+                    <div class="form-section-heading">
+
+                        <h3>Application Details</h3>
+
+                        <p class="required-note">
+                            Fields marked with
+                            <span class="required-mark">*</span>
+                            are required.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- Edit Company -->
+
+                        <div class="form-group">
+
+                            <label for="editCompany" class="form-label">
+                                Company Name
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="4" y="3" width="16" height="18" rx="2"/>
+                                    <path d="M9 21v-4h6v4"/>
+                                    <path d="M8 7h2"/>
+                                    <path d="M14 7h2"/>
+                                    <path d="M8 12h2"/>
+                                    <path d="M14 12h2"/>
+                                </svg>
+
+                                <input type="text"
+                                    id="editCompany"
+                                    class="form-input"
+                                    placeholder="e.g. Google"
+                                    aria-describedby="editCompanyError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="editCompanyError" hidden></p>
+
+                        </div>
+
+                        <!-- Edit Role -->
+
+                        <div class="form-group">
+
+                            <label for="editRole" class="form-label">
+                                Job Role
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    <path d="M3 13h18"/>
+                                </svg>
+
+                                <input type="text"
+                                    id="editRole"
+                                    class="form-input"
+                                    placeholder="e.g. Frontend Developer"
+                                    aria-describedby="editRoleError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="editRoleError" hidden></p>
+
+                        </div>
+
+                        <!-- Edit Location -->
+
+                        <div class="form-group">
+
+                            <label for="editLocation" class="form-label">
+                                Location
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+
+                                <input type="text"
+                                    id="editLocation"
+                                    class="form-input"
+                                    placeholder="e.g. Mumbai or Remote"
+                                    aria-describedby="editLocationError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="editLocationError" hidden></p>
+
+                        </div>
+
+                        <!-- Edit Stipend -->
+
+                        <div class="form-group">
+
+                            <label for="editStipend" class="form-label">
+                                Stipend (₹)
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <svg class="input-icon" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M6 3h12"/>
+                                    <path d="M6 8h12"/>
+                                    <path d="M6 3c10 0 10 10 0 10l10 8"/>
+                                </svg>
+
+                                <input type="number"
+                                    id="editStipend"
+                                    class="form-input"
+                                    min="0"
+                                    step="1"
+                                    placeholder="e.g. 15000"
+                                    aria-describedby="editStipendError"
+                                    required>
+
+                            </div>
+
+                            <p class="field-error" id="editStipendError" hidden></p>
+
+                        </div>
+
+                        <!-- Edit Applied Date -->
+
+                        <div class="form-group">
+
+                            <label for="editAppliedDate" class="form-label">
+                                Applied Date
+                                <span class="optional-label">(Optional)</span>
+                            </label>
+
+                            <div class="input-wrapper date-input-wrapper">
+
+                                <input type="date"
+                                    id="editAppliedDate"
+                                    class="form-input"
+                                    title="Applied Date"
+                                    aria-describedby="editAppliedDateError">
+
+                            </div>
+
+                            <p class="field-error" id="editAppliedDateError" hidden></p>
+
+                        </div>
+
+                        <!-- Edit Notes -->
+
+                        <div class="form-group form-group-full">
+
+                            <label for="editNotes" class="form-label">
+                                Application Notes
+                                <span class="optional-label">(Optional)</span>
+                            </label>
+
+                            <textarea id="editNotes"
+                                class="notes-input form-textarea"
+                                rows="4"
+                                placeholder="Update important details, interview information or follow-up reminders..."></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="button"
+                            id="cancelEdit"
+                            class="form-cancel-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                            id="saveApplicationButton"
+                            class="form-submit-btn">
+
+                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="m5 12 4 4L19 6"/>
+                            </svg>
+
+                            <span class="button-text">
+                                Save Changes
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p class="message form-message"
+                    id="editMessage"
+                    aria-live="polite"
+                    aria-atomic="true"></p>
+
+            </section>
+
+            <!-- Applications Table -->
+
+            <section class="panel applications-panel"
+                id="applicationsSection"
+                aria-labelledby="applicationsTitle">
+
+                <div class="applications-header">
+
+                    <div class="applications-heading">
+
+                        <h2 id="applicationsTitle">
+                            My Applications
+                        </h2>
+
+                        <p class="applications-description">
+                            Manage and track all your career opportunities.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                        class="export-btn"
+                        id="exportButton"
+                        title="Export all applications to CSV">
+
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12"/>
+                            <path d="m7 10 5 5 5-5"/>
+                            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+                        </svg>
+
+                        <span>Export CSV</span>
+
+                    </button>
+
+                </div>
+
+                <!-- Search and Filter Toolbar -->
+
+                <div class="filters applications-toolbar"
+                    role="group"
+                    aria-label="Search and filter applications">
+
+                    <div class="table-search-wrapper">
+
+                        <svg class="table-search-icon"
+                            width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m20 20-4-4"/>
+                        </svg>
+
+                        <input type="text"
+                            id="searchInput"
+                            class="table-search-input"
+                            placeholder="Search company or job role..."
+                            aria-label="Search applications"
+                            autocomplete="off">
+
+                        <button type="button"
+                            class="clear-search-btn"
+                            id="clearSearchButton"
+                            aria-label="Clear search"
+                            title="Clear search"
+                            hidden>
+
+                            <svg width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round"
+                                aria-hidden="true">
+                                <path d="m6 6 12 12"/>
+                                <path d="M18 6 6 18"/>
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Status Filter -->
+
+                    <div class="table-filter-wrapper">
+
+                        <svg class="table-filter-icon"
+                            width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 5h16l-6 7v6l-4 2v-8Z"/>
+                        </svg>
+
+                        <select id="statusFilter"
+                            class="table-filter-select"
+                            aria-label="Filter by status">
+
+                            <option value="All">All Statuses</option>
+                            <option value="Applied">Applied</option>
+                            <option value="Assessment">Assessment</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+
+                        </select>
+
+                        <svg class="filter-chevron"
+                            width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+
+                    </div>
+
+                    <!-- Sort Filter -->
+
+                    <div class="table-filter-wrapper sort-filter-wrapper">
+
+                        <svg class="table-filter-icon"
+                            width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 5h12"/>
+                            <path d="M4 10h9"/>
+                            <path d="M4 15h6"/>
+                            <path d="M18 8v12"/>
+                            <path d="m14 16 4 4 4-4"/>
+                        </svg>
+
+                        <select id="sortFilter"
+                            class="table-filter-select"
+                            aria-label="Sort applications">
+
+                            <option value="newest">Newest First</option>
+                            <option value="companyAZ">Company A to Z</option>
+                            <option value="companyZA">Company Z to A</option>
+                            <option value="stipendHigh">Stipend Highest First</option>
+                            <option value="stipendLow">Stipend Lowest First</option>
+
+                        </select>
+
+                        <svg class="filter-chevron"
+                            width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+
+                    </div>
+
+                    <!-- Reset Filters -->
+
+                    <button type="button"
+                        class="reset-filters-btn"
+                        id="resetFiltersButton"
+                        title="Reset search, filters and sorting"
+                        hidden>
+
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+
+                        <span>Reset</span>
+
+                    </button>
+
+                </div>
+
+                <!-- Applications Data Table -->
+
+                <div class="table-container applications-table-container"
+                    id="applicationsTableContainer"
+                    role="region"
+                    aria-label="Scrollable applications table"
+                    tabindex="0">
+
+                    <table class="applications-table"
+                        id="applicationsTable"
+                        aria-labelledby="applicationsTitle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col" class="company-column">
+                                    Company
+                                </th>
+
+                                <th scope="col" class="role-column">
+                                    Role
+                                </th>
+
+                                <th scope="col" class="location-column">
+                                    Location
+                                </th>
+
+                                <th scope="col" class="stipend-column">
+                                    Stipend
+                                </th>
+
+                                <th scope="col" class="date-column">
+                                    Applied Date
+                                </th>
+
+                                <th scope="col" class="notes-column">
+                                    Notes
+                                </th>
+
+                                <th scope="col" class="status-column">
+                                    Status
+                                </th>
+
+                                <th scope="col" class="actions-column">
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="applicationList"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Empty State: No Applications -->
+
+                <div class="table-empty-state"
+                    id="noApplicationsState"
+                    hidden>
+
+                    <div class="empty-state-icon">
+
+                        <svg width="32" height="32" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <path d="M3 13h18"/>
+                            <path d="M10 13v2h4v-2"/>
+                        </svg>
+
+                    </div>
+
+                    <h3>No applications yet</h3>
+
+                    <p>
+                        Start tracking your career journey by adding your first application.
+                    </p>
+
+                    <a href="#addApplicationSection"
+                        class="primary-btn empty-state-add-btn"
+                        id="emptyStateAddButton">
+
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round"
+                            aria-hidden="true">
+                            <path d="M12 5v14"/>
+                            <path d="M5 12h14"/>
+                        </svg>
+
+                        <span>Add Application</span>
+
+                    </a>
+
+                </div>
+
+                <!-- Empty State: No Matching Results -->
+
+                <div class="table-empty-state"
+                    id="noResultsState"
+                    hidden>
+
+                    <div class="empty-state-icon">
+
+                        <svg width="32" height="32" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="7"/>
+                            <path d="m16 16 5 5"/>
+                            <path d="m8 8 5 5"/>
+                            <path d="m13 8-5 5"/>
+                        </svg>
+
+                    </div>
+
+                    <h3>No results found</h3>
+
+                    <p>
+                        Try a different search term or adjust your filters.
+                    </p>
+
+                    <button type="button"
+                        class="empty-state-clear-btn"
+                        id="clearFiltersButton">
+
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+
+                        <span>Clear Filters</span>
+
+                    </button>
+
+                </div>
+
+                <p class="message"
+                    id="emptyMessage"
+                    aria-live="polite"
+                    aria-atomic="true"></p>
+
+                <!-- Table Footer -->
+
+                <div class="applications-table-footer"
+                    id="applicationsTableFooter"
+                    hidden>
+
+                    <div class="table-results-info">
+
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M8 6h13"/>
+                            <path d="M8 12h13"/>
+                            <path d="M8 18h13"/>
+                            <path d="M3 6h.01"/>
+                            <path d="M3 12h.01"/>
+                            <path d="M3 18h.01"/>
+                        </svg>
+
+                        <p class="table-results-count"
+                            id="applicationResultsCount"
+                            aria-live="polite"
+                            aria-atomic="true">
+                            Showing 0 of 0 applications
+                        </p>
+
+                    </div>
+
+                    <p class="table-footer-note">
+                        Track your progress, one application at a time.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Chart.js Library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <!-- External JavaScript -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ApplyTrack</title>
+
+    <link rel="stylesheet" href="/static/auth.css">
+    <script src="/static/login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <section class="auth-brand-panel">
+
+            <div class="brand">
+                <div class="brand-icon">A</div>
+                <span>ApplyTrack</span>
+            </div>
+
+            <div class="brand-content">
+
+                <span class="brand-tag">
+                    YOUR CAREER COMPANION
+                </span>
+
+                <h1>
+                    Your career journey continues here.
+                </h1>
+
+                <p>
+                    Stay organized, track your progress
+                    and move one step closer to your dream job.
+                </p>
+
+                <div class="features">
+                    <div>✓ Manage your job applications</div>
+                    <div>✓ Track your interview progress</div>
+                    <div>✓ Discover your career insights</div>
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                ApplyTrack — One application at a time.
+            </div>
+
+        </section>
+
+        <section class="auth-form-panel">
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+                    <h2>Welcome back!</h2>
+                    <p>Log in to continue your career journey.</p>
+                </div>
+
+                <form id="loginForm" style="display:flex; flex-direction:column; gap:20px;">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            maxlength="255"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="authMessage"
+                        class="auth-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                        id="loginButton"
+                        disabled
+                    >
+                        Log In
+                    </button>
+
+                </form>
+
+                <p class="auth-footer">
+                    Don't have an account?
+                    <a href="/register">Create Account</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,1406 @@
+ /* ========================================
+   Step 37.8.2 - Typography Improvements
+======================================== */
+
+:root {
+    --font-family: "Inter", Arial, sans-serif;
+
+    --font-xs: 12px;
+    --font-sm: 13px;
+    --font-base: 14px;
+    --font-md: 16px;
+    --font-lg: 22px;
+    --font-xl: 32px;
+    --font-stat: 36px;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+}
+
+/* Global Typography */
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    font-weight: var(--weight-regular);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Brand Typography */
+
+.brand-name {
+    font-size: 21px;
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.7px;
+    line-height: 1.3;
+}
+
+.brand-subtitle,
+.workspace-description {
+    font-size: var(--font-xs);
+    line-height: 1.5;
+}
+
+.nav-label {
+    font-size: 11px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-size: var(--font-base);
+    font-weight: var(--weight-medium);
+}
+
+.nav-link.active {
+    font-weight: var(--weight-semibold);
+}
+
+/* Page Heading */
+
+.header-content h1 {
+    font-size: var(--font-xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -1px;
+    line-height: 1.25;
+}
+
+.header-content p {
+    font-size: var(--font-base);
+    line-height: 1.6;
+}
+
+/* Section Headings */
+
+.panel h2,
+.form-heading h2,
+.applications-heading h2,
+.analytics-heading h2 {
+    font-size: var(--font-lg);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.5px;
+    line-height: 1.35;
+}
+
+/* Section Descriptions */
+
+.form-description,
+.applications-description,
+.analytics-description {
+    font-size: var(--font-base);
+    font-weight: var(--weight-regular);
+    line-height: 1.6;
+}
+
+/* Dashboard Typography */
+
+.stat-label {
+    font-size: var(--font-base);
+    font-weight: var(--weight-medium);
+    line-height: 1.5;
+}
+
+.stat-value {
+    font-size: var(--font-stat);
+    font-weight: var(--weight-bold);
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-description {
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+/* Form Typography */
+
+.form-section-heading h3 {
+    font-size: var(--font-md);
+    font-weight: var(--weight-semibold);
+}
+
+.form-label {
+    font-size: var(--font-base);
+    font-weight: var(--weight-semibold);
+}
+
+.form-input,
+.form-textarea {
+    font-size: var(--font-base);
+    font-weight: var(--weight-regular);
+    line-height: 1.6;
+}
+
+.required-note,
+.optional-label,
+.field-error {
+    font-size: var(--font-xs);
+}
+
+/* Button Typography */
+
+.primary-btn,
+.form-submit-btn,
+.form-cancel-btn,
+.applications-panel .export-btn,
+.reset-filters-btn,
+.empty-state-clear-btn {
+    font-size: var(--font-base);
+    font-weight: var(--weight-semibold);
+    line-height: 1.5;
+}
+
+/* Table Typography */
+
+.applications-table th {
+    font-size: var(--font-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.2px;
+}
+
+.applications-table td {
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.company-name {
+    font-size: var(--font-base);
+    font-weight: var(--weight-semibold);
+    line-height: 1.5;
+}
+
+.company-role {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-regular);
+}
+
+.applications-table .notes-cell {
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.stipend-cell,
+.date-cell {
+    font-variant-numeric: tabular-nums;
+}
+
+.applications-table .status-select {
+    font-size: var(--font-xs);
+    font-weight: var(--weight-semibold);
+}
+
+.table-results-count,
+.table-footer-note {
+    font-size: var(--font-sm);
+}
+
+/* Analytics Typography */
+
+.chart-card h3,
+.selection-rate-heading h3 {
+    font-size: var(--font-md);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.2px;
+}
+
+.chart-description,
+.chart-footer p,
+.selection-rate-description {
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.legend-label,
+.legend-value {
+    font-size: var(--font-sm);
+}
+
+.selection-rate-card .selection-rate-value {
+    font-size: var(--font-xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -1px;
+}
+
+/* Status Overview */
+
+.status-card p {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+}
+
+.status-card h3 {
+    font-size: 26px;
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Recent Applications */
+
+.recent-item strong {
+    font-size: var(--font-base);
+    font-weight: var(--weight-semibold);
+}
+
+.recent-item p {
+    font-size: var(--font-sm);
+    line-height: 1.5;
+}
+
+/* Empty State Typography */
+
+.table-empty-state h3 {
+    font-size: 20px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.4px;
+}
+
+.table-empty-state p {
+    font-size: var(--font-base);
+    line-height: 1.7;
+}
+
+/* Responsive Typography */
+
+@media (max-width: 900px) {
+    :root {
+        --font-xl: 28px;
+        --font-stat: 32px;
+        --font-lg: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --font-xl: 24px;
+        --font-stat: 28px;
+        --font-lg: 18px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .applications-toolbar .table-search-input,
+    .applications-toolbar .table-filter-select {
+        font-size: 16px;
+    }
+
+    .stat-description,
+    .table-footer-note {
+        font-size: 12px;
+    }
+
+    .table-empty-state h3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    :root {
+        --font-xl: 22px;
+        --font-stat: 26px;
+        --font-lg: 16px;
+    }
+}
+/* ========================================
+   Step 37.8.3 - Spacing and Alignment
+======================================== */
+
+:root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+
+    --page-padding: 32px;
+    --panel-padding: 24px;
+    --section-gap: 24px;
+    --card-gap: 24px;
+}
+
+/* Main Layout */
+
+.main-content {
+    padding: var(--page-padding);
+}
+
+.page-header {
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.header-left {
+    gap: var(--space-3);
+}
+
+.header-content p {
+    margin-top: var(--space-2);
+}
+
+/* Sidebar */
+
+.sidebar {
+    padding: var(--space-6) var(--space-4);
+}
+
+.sidebar-brand {
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
+}
+
+.sidebar-nav {
+    gap: var(--space-2);
+}
+
+.nav-label {
+    margin-bottom: var(--space-2);
+}
+
+.nav-link {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+}
+
+.sidebar-footer {
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+}
+
+/* Dashboard Cards */
+
+.dashboard {
+    gap: var(--card-gap);
+    margin-bottom: var(--section-gap);
+}
+
+.stat-card {
+    padding: var(--panel-padding);
+}
+
+.stat-icon {
+    margin-bottom: var(--space-4);
+}
+
+.stat-content {
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.stat-footer {
+    padding-top: var(--space-4);
+}
+
+/* Section Panels */
+
+.panel,
+.form-panel,
+.applications-panel,
+.analytics-panel {
+    padding: var(--panel-padding);
+    margin-bottom: var(--section-gap);
+}
+
+.panel h2 {
+    margin-bottom: var(--space-4);
+}
+
+.form-heading h2,
+.applications-heading h2,
+.analytics-heading h2 {
+    margin: 0 0 var(--space-2);
+}
+
+.form-header,
+.applications-header,
+.analytics-header {
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+/* Application Forms */
+
+.form-header {
+    padding-bottom: var(--space-6);
+}
+
+.application-form {
+    gap: var(--space-6);
+}
+
+.form-grid {
+    gap: var(--space-6);
+}
+
+.form-group {
+    gap: var(--space-2);
+}
+
+.form-actions {
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+}
+
+.form-panel .form-message {
+    margin-top: var(--space-4);
+}
+
+/* Applications Table */
+
+.applications-toolbar {
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.applications-table th,
+.applications-table td {
+    padding: var(--space-4);
+}
+
+.company-info {
+    gap: var(--space-3);
+}
+
+.company-details {
+    gap: var(--space-1);
+}
+
+.location-info {
+    gap: var(--space-2);
+}
+
+.table-actions {
+    gap: var(--space-2);
+}
+
+.applications-table-footer {
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+}
+
+/* Empty States */
+
+.table-empty-state {
+    gap: var(--space-3);
+    padding: var(--space-10) var(--space-6);
+}
+
+/* Status Overview */
+
+.status-grid {
+    gap: var(--space-4);
+}
+
+.status-card {
+    padding: var(--space-4);
+}
+
+.status-card h3 {
+    margin-top: var(--space-2);
+}
+
+/* Analytics */
+
+.charts-grid {
+    gap: var(--card-gap);
+    margin-bottom: var(--space-6);
+}
+
+.chart-card,
+.selection-rate-card {
+    padding: var(--panel-padding);
+}
+
+.chart-header {
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.chart-legend {
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.selection-rate-header {
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.selection-rate-info {
+    gap: var(--space-3);
+}
+
+.selection-rate-footer {
+    margin-top: var(--space-3);
+}
+
+/* Responsive Spacing - Tablet */
+
+@media (max-width: 1200px) {
+    :root {
+        --page-padding: 24px;
+        --card-gap: 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --page-padding: 24px;
+        --panel-padding: 20px;
+        --section-gap: 20px;
+    }
+}
+
+/* Responsive Spacing - Mobile */
+
+@media (max-width: 600px) {
+    :root {
+        --page-padding: 16px;
+        --panel-padding: 16px;
+        --section-gap: 16px;
+        --card-gap: 12px;
+    }
+
+    .page-header {
+        gap: var(--space-3);
+        margin-bottom: var(--space-6);
+    }
+
+    .stat-card {
+        padding: var(--space-4);
+    }
+
+    .form-grid {
+        gap: var(--space-4);
+    }
+
+    .application-form {
+        gap: var(--space-4);
+    }
+
+    .form-header,
+    .applications-header,
+    .analytics-header {
+        gap: var(--space-3);
+        margin-bottom: var(--space-4);
+    }
+
+    .form-header {
+        padding-bottom: var(--space-4);
+    }
+
+    .applications-toolbar {
+        gap: var(--space-2);
+        margin-bottom: var(--space-4);
+    }
+
+    .table-empty-state {
+        padding: var(--space-8) var(--space-4);
+    }
+
+    .chart-header {
+        margin-bottom: var(--space-4);
+    }
+}
+
+@media (max-width: 360px) {
+    :root {
+        --page-padding: 12px;
+        --panel-padding: 12px;
+    }
+
+    .stat-card {
+        padding: var(--space-3);
+    }
+}
+/* ========================================
+   Step 37.8.4 - Buttons and Interactions
+======================================== */
+
+:root {
+    --interaction-duration: 180ms;
+    --focus-ring: rgba(79, 70, 229, 0.20);
+}
+
+/* Interactive Elements */
+
+button,
+.primary-btn,
+.nav-link {
+    transition:
+        background-color var(--interaction-duration) ease,
+        color var(--interaction-duration) ease,
+        border-color var(--interaction-duration) ease,
+        box-shadow var(--interaction-duration) ease,
+        transform var(--interaction-duration) ease;
+}
+
+/* Primary Buttons */
+
+.primary-btn,
+.form-submit-btn {
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-btn:hover,
+.form-submit-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+}
+
+/* Secondary Buttons */
+
+.form-cancel-btn,
+.applications-panel .export-btn,
+.reset-filters-btn,
+.empty-state-clear-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.form-cancel-btn:hover:not(:disabled),
+.applications-panel .export-btn:hover:not(:disabled),
+.reset-filters-btn:hover:not(:disabled),
+.empty-state-clear-btn:hover:not(:disabled) {
+    background: var(--active-background);
+    border-color: #c7d2fe;
+    color: var(--primary);
+}
+
+/* Button Press Feedback */
+
+.primary-btn:active,
+.form-submit-btn:active:not(:disabled),
+.form-cancel-btn:active:not(:disabled),
+.export-btn:active:not(:disabled),
+.reset-filters-btn:active:not(:disabled),
+.empty-state-clear-btn:active:not(:disabled),
+.icon-action-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Edit Button */
+
+.applications-table .edit-btn {
+    background: #f8fafc;
+    color: #475569;
+    border-color: var(--border);
+}
+
+.applications-table .edit-btn:hover:not(:disabled) {
+    background: var(--active-background);
+    color: var(--primary);
+    border-color: #c7d2fe;
+}
+
+/* Delete Button */
+
+.applications-table .delete-btn {
+    background: var(--error-bg);
+    color: var(--error-color);
+    border-color: #fecaca;
+}
+
+.applications-table .delete-btn:hover:not(:disabled) {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+/* Disabled Buttons */
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+    box-shadow: none;
+}
+
+.form-submit-btn:disabled {
+    background: #818cf8;
+    color: #ffffff;
+}
+
+.form-submit-btn.is-loading {
+    cursor: wait;
+}
+
+/* Keyboard Focus States */
+
+button:focus-visible,
+.primary-btn:focus-visible,
+.nav-link:focus-visible,
+.sidebar-brand:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Input Interactions */
+
+.form-input,
+.form-textarea,
+.applications-toolbar .table-search-input,
+.applications-toolbar .table-filter-select {
+    transition:
+        border-color var(--interaction-duration) ease,
+        box-shadow var(--interaction-duration) ease,
+        background-color var(--interaction-duration) ease;
+}
+
+.form-input:hover:not(:disabled):not(.is-invalid),
+.form-textarea:hover:not(:disabled):not(.is-invalid),
+.applications-toolbar .table-search-input:hover,
+.applications-toolbar .table-filter-select:hover {
+    border-color: #94a3b8;
+}
+
+/* Input Focus */
+
+.form-input:focus,
+.form-textarea:focus,
+.applications-toolbar .table-search-input:focus,
+.applications-toolbar .table-filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Validation Focus */
+
+.form-input.is-invalid:focus,
+.form-textarea.is-invalid:focus,
+.form-input[aria-invalid="true"]:focus,
+.form-textarea[aria-invalid="true"]:focus {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* Read-only Fields */
+
+.form-input:read-only,
+.form-textarea:read-only {
+    background: #f8fafc;
+}
+
+/* Status Dropdown */
+
+.status-select {
+    cursor: pointer;
+    transition:
+        background-color var(--interaction-duration) ease,
+        border-color var(--interaction-duration) ease,
+        color var(--interaction-duration) ease;
+}
+
+.status-select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.status-select:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+/* Clear Search Button */
+
+.clear-search-btn:hover {
+    background: var(--active-background);
+    color: var(--primary);
+}
+
+/* Sidebar Interactions */
+
+.nav-link:hover {
+    background: var(--background);
+    color: var(--primary);
+}
+
+.nav-link.active,
+.nav-link.active:hover {
+    background: var(--active-background);
+    color: var(--primary);
+}
+
+/* Mobile Touch Targets */
+
+@media (max-width: 600px) {
+    .applications-table .icon-action-btn {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .menu-toggle {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    button,
+    .primary-btn,
+    .nav-link,
+    .form-input,
+    .form-textarea,
+    .status-select,
+    .stat-card {
+        transition: none;
+    }
+
+    .stat-card:hover,
+    .primary-btn:active,
+    button:active {
+        transform: none;
+    }
+
+    .form-submit-btn.is-loading::before {
+        animation: none;
+    }
+}
+/* ========================================
+   Step 37.8.5 - Cards and Visual Consistency
+======================================== */
+
+:root {
+    --card-radius: 14px;
+    --inner-card-radius: 12px;
+    --icon-radius: 12px;
+
+    --card-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.04);
+
+    --card-hover-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.07);
+
+    --card-border: #e2e8f0;
+}
+
+/* Main Cards and Panels */
+
+.stat-card,
+.panel,
+.form-panel,
+.applications-panel,
+.analytics-panel {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+}
+
+/* Dashboard Cards */
+
+.stat-card {
+    min-width: 0;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+@media (hover: hover) {
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--card-hover-shadow);
+        border-color: #cbd5e1;
+    }
+}
+
+/* Inner Analytics Cards */
+
+.chart-card,
+.selection-rate-card {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: var(--inner-card-radius);
+    box-shadow: none;
+}
+
+/* Consistent Icon Containers */
+
+.stat-icon,
+.form-header-icon,
+.chart-icon,
+.selection-rate-icon,
+.brand-icon {
+    border-radius: var(--icon-radius);
+}
+
+/* Consistent Card Dividers */
+
+.stat-footer,
+.form-header,
+.form-actions,
+.chart-legend,
+.chart-footer,
+.sidebar-footer {
+    border-color: var(--card-border);
+}
+
+/* Application Status Overview */
+
+.status-card {
+    border: 1px solid var(--card-border);
+    border-radius: var(--inner-card-radius);
+    min-width: 0;
+}
+
+.status-card.status-applied {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.status-card.status-assessment {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+}
+
+.status-card.status-interview {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.status-card.status-selected {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.status-card.status-rejected {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* Status Card Text Colors */
+
+.status-card.status-applied h3 {
+    color: #2563eb;
+}
+
+.status-card.status-assessment h3 {
+    color: #9333ea;
+}
+
+.status-card.status-interview h3 {
+    color: #b45309;
+}
+
+.status-card.status-selected h3 {
+    color: #15803d;
+}
+
+.status-card.status-rejected h3 {
+    color: #b91c1c;
+}
+
+/* Recent Applications */
+
+.recent-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.recent-item:last-child {
+    border-bottom: none;
+}
+
+.recent-item strong {
+    color: var(--text-primary);
+}
+
+.recent-item p {
+    color: var(--text-secondary);
+}
+
+.recent-status {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Applications Table */
+
+.applications-table-container {
+    border-radius: var(--inner-card-radius);
+    border-color: var(--card-border);
+}
+
+.company-avatar {
+    border-radius: 10px;
+}
+
+/* Empty State Container */
+
+.table-empty-state {
+    border-radius: var(--inner-card-radius);
+    background: #fafbff;
+}
+
+/* Mobile Card Consistency */
+
+@media (max-width: 600px) {
+    :root {
+        --card-radius: 12px;
+        --inner-card-radius: 10px;
+        --icon-radius: 10px;
+    }
+
+    .recent-item {
+        padding: 12px 0;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card {
+        transition: none;
+    }
+
+    .stat-card:hover {
+        transform: none;
+    }
+}
+/* ========================================
+   Step 37.8.6 - Responsive Improvements
+======================================== */
+
+/* Prevent Layout Overflow */
+
+.main-content,
+.panel,
+.dashboard,
+.charts-grid,
+.form-grid,
+.applications-toolbar,
+.chart-card,
+.selection-rate-card {
+    min-width: 0;
+}
+
+.header-content,
+.form-heading,
+.analytics-heading,
+.applications-heading,
+.company-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Large Desktop */
+
+@media (min-width: 1600px) {
+    .main-content {
+        max-width: 1600px;
+        margin-right: auto;
+    }
+}
+
+/* Compact Desktop */
+
+@media (max-width: 1200px) {
+    .dashboard {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .table-search-wrapper {
+        flex: 1 1 100%;
+    }
+
+    .table-filter-wrapper {
+        flex: 1 1 170px;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .dashboard {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-header {
+        flex-wrap: wrap;
+    }
+
+    .form-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .applications-table-container {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .chart-container {
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .main-content {
+        padding: 16px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .header-left {
+        width: 100%;
+        align-items: center;
+    }
+
+    .header-add-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Dashboard */
+
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Forms */
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .form-header {
+        align-items: flex-start;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-submit-btn,
+    .form-cancel-btn {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .form-input,
+    .form-textarea {
+        font-size: 16px;
+    }
+
+    /* Applications */
+
+    .applications-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .applications-panel .export-btn {
+        width: 100%;
+    }
+
+    .applications-toolbar {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .table-search-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .table-filter-wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .applications-toolbar .table-search-input,
+    .applications-toolbar .table-filter-select {
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .reset-filters-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .applications-table-container {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .applications-table {
+        min-width: 1050px;
+    }
+
+    .applications-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* Status Overview */
+
+    .status-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* Analytics */
+
+    .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .chart-card,
+    .selection-rate-card {
+        padding: 16px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .doughnut-container {
+        height: 240px;
+    }
+
+    .bar-container {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .selection-rate-header {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .selection-rate-info {
+        flex: 1 1 100%;
+    }
+
+    /* Recent Applications */
+
+    .recent-item {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .recent-item > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .recent-status {
+        flex-shrink: 0;
+    }
+
+    /* Empty States */
+
+    .table-empty-state {
+        min-height: 260px;
+        padding: 24px 16px;
+    }
+
+    .empty-state-add-btn,
+    .empty-state-clear-btn {
+        width: 100%;
+        white-space: normal;
+    }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+    .main-content {
+        padding: 12px;
+    }
+
+    .panel,
+    .stat-card,
+    .chart-card,
+    .selection-rate-card {
+        padding: 12px;
+    }
+
+    .applications-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .status-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .header-content h1 {
+        font-size: 22px;
+    }
+
+    .form-header-icon,
+    .selection-rate-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .doughnut-container {
+        height: 210px;
+    }
+}

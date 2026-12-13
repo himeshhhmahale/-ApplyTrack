@@ -1,0 +1,243 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ApplyTrack</title>
+
+    <link rel="stylesheet" href="/static/auth.css">
+
+    <script src="/static/auth.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <!-- Brand Panel -->
+
+        <section class="auth-brand-panel">
+
+            <div class="brand">
+
+                <div class="brand-icon">A</div>
+
+                <span>ApplyTrack</span>
+
+            </div>
+
+            <div class="brand-content">
+
+                <span class="brand-tag">
+                    YOUR CAREER COMPANION
+                </span>
+
+                <h1>
+                    Your next opportunity starts here.
+                </h1>
+
+                <p>
+                    Organize your applications, track your progress
+                    and take control of your career journey.
+                </p>
+
+                <div class="features">
+
+                    <div>✓ Track all your job applications</div>
+
+                    <div>✓ Monitor interviews and selections</div>
+
+                    <div>✓ Visualize your career progress</div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+
+                ApplyTrack — One application at a time.
+
+            </div>
+
+        </section>
+
+
+        <!-- Registration Panel -->
+
+        <section class="auth-form-panel">
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Start your career journey with ApplyTrack.
+                    </p>
+
+                </div>
+
+
+                <form id="registerForm" method="post">
+
+                    <!-- Full Name -->
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Email Address -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            maxlength="255"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small>
+                            Use at least 8 characters.
+                        </small>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Feedback Message -->
+
+                    <div
+                        id="authMessage"
+                        class="auth-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+
+                    <!-- Submit Button -->
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                        id="registerButton"
+                    >
+                        Create Account
+                    </button>
+
+                </form>
+
+
+                <!-- Login Link -->
+
+                <p class="auth-footer">
+
+                    Already have an account?
+
+                    <a href="/login">Log In</a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

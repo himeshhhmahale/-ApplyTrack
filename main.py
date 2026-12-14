@@ -1,6 +1,9 @@
 import os
 from datetime import date
 from typing import Literal
+from time import monotonic
+from threading import Lock
+from collections import deque
 
 from fastapi import FastAPI, Depends, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
@@ -21,17 +24,30 @@ from models.application import Application
 from models.user import User
 
 
-# Create database tables
+# ==========================================
+# DATABASE INITIALIZATION
+# ==========================================
 
 Base.metadata.create_all(bind=engine)
 
 
-# Initialize FastAPI
+# ==========================================
+# FASTAPI CONFIGURATION
+# ==========================================
 
-app = FastAPI(title="ApplyTrack API")
+app = FastAPI(
+    title="ApplyTrack API",
+    description="Secure Career Application Management Platform",
+    version="1.0.0",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None
+)
 
 
-# Session configuration
+# ==========================================
+# SESSION SECURITY
+# ==========================================
 
 SECRET_KEY = os.environ.get("APPLYTRACK_SECRET_KEY")
 
@@ -40,17 +56,21 @@ if not SECRET_KEY or len(SECRET_KEY) < 32:
         "Please configure APPLYTRACK_SECRET_KEY before starting the server."
     )
 
+HTTPS_ENABLED = os.environ.get("APPLYTRACK_HTTPS") == "1"
+
 app.add_middleware(
     SessionMiddleware,
     secret_key=SECRET_KEY,
     session_cookie="applytrack_session",
     max_age=86400,
     same_site="lax",
-    https_only=os.environ.get("APPLYTRACK_HTTPS") == "1"
+    https_only=HTTPS_ENABLED
 )
 
 
-# Static files and templates
+# ==========================================
+# STATIC FILES AND TEMPLATES
+# ==========================================
 
 app.mount(
     "/static",
@@ -61,7 +81,9 @@ app.mount(
 templates = Jinja2Templates(directory="templates")
 
 
-# Password security
+# ==========================================
+# PASSWORD SECURITY
+# ==========================================
 
 password_hash = PasswordHash.recommended()
 
@@ -70,31 +92,153 @@ DUMMY_HASH = password_hash.hash(
 )
 
 
-# Prevent sensitive data caching
+# ==========================================
+# RATE LIMITING
+# ==========================================
+
+rate_limit_storage = {}
+rate_limit_lock = Lock()
+
+MAX_RATE_LIMIT_KEYS = 10000
+
+
+def enforce_rate_limit(key, limit, window):
+
+    now = monotonic()
+
+    with rate_limit_lock:
+
+        expired_keys = [
+            stored_key
+            for stored_key, (_, expires_at)
+            in rate_limit_storage.items()
+            if expires_at <= now
+        ]
+
+        for expired_key in expired_keys:
+            rate_limit_storage.pop(expired_key, None)
+
+        if key not in rate_limit_storage:
+
+            if len(rate_limit_storage) >= MAX_RATE_LIMIT_KEYS:
+                raise HTTPException(
+                    status_code=429,
+                    detail="Server is busy. Please try again later.",
+                    headers={"Retry-After": "60"}
+                )
+
+            rate_limit_storage[key] = (
+                deque(),
+                now + window
+            )
+
+        attempts, _ = rate_limit_storage[key]
+
+        while attempts and now - attempts[0] >= window:
+            attempts.popleft()
+
+        if len(attempts) >= limit:
+
+            retry_after = max(
+                1,
+                int(window - (now - attempts[0])) + 1
+            )
+
+            raise HTTPException(
+                status_code=429,
+                detail="Too many attempts. Please try again later.",
+                headers={"Retry-After": str(retry_after)}
+            )
+
+        attempts.append(now)
+
+        rate_limit_storage[key] = (
+            attempts,
+            now + window
+        )
+
+
+def get_client_ip(request: Request):
+
+    if request.client:
+        return request.client.host
+
+    return "unknown"
+
+
+def limit_login(request: Request):
+
+    ip_address = get_client_ip(request)
+
+    enforce_rate_limit(
+        f"login:{ip_address}",
+        limit=10,
+        window=300
+    )
+
+
+def limit_registration(request: Request):
+
+    ip_address = get_client_ip(request)
+
+    enforce_rate_limit(
+        f"register:{ip_address}",
+        limit=5,
+        window=900
+    )
+
+
+# ==========================================
+# SECURITY HEADERS
+# ==========================================
 
 @app.middleware("http")
-async def prevent_sensitive_caching(request: Request, call_next):
+async def security_headers(request: Request, call_next):
+
     response = await call_next(request)
 
+    response.headers["X-Content-Type-Options"] = "nosniff"
+
+    response.headers["X-Frame-Options"] = "DENY"
+
+    response.headers["Referrer-Policy"] = "no-referrer"
+
+    response.headers["Permissions-Policy"] = (
+        "camera=(), microphone=(), geolocation=()"
+    )
+
     if not request.url.path.startswith("/static/"):
+
         response.headers["Cache-Control"] = "no-store"
+
+        response.headers["Pragma"] = "no-cache"
+
+    if HTTPS_ENABLED:
+
+        response.headers["Strict-Transport-Security"] = (
+            "max-age=31536000"
+        )
 
     return response
 
 
-# Safe validation errors
+# ==========================================
+# SAFE VALIDATION ERRORS
+# ==========================================
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
     request: Request,
     exc: RequestValidationError
 ):
+
     errors = []
 
     for error in exc.errors():
+
         errors.append({
             "loc": error.get("loc", []),
-            "msg": error.get("msg", "Invalid input"),
+            "msg": "Invalid or missing input",
             "type": error.get("type", "validation_error")
         })
 
@@ -104,61 +248,112 @@ async def validation_exception_handler(
     )
 
 
-# Registration schema
+# ==========================================
+# REGISTRATION SCHEMA
+# ==========================================
 
 class UserRegister(BaseModel):
-    full_name: str = Field(min_length=2, max_length=100)
+
+    full_name: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
-    confirm_password: str = Field(max_length=128)
+
+    password: str = Field(
+        min_length=8,
+        max_length=128
+    )
+
+    confirm_password: str = Field(
+        max_length=128
+    )
 
 
-# Login schema
+# ==========================================
+# LOGIN SCHEMA
+# ==========================================
 
 class UserLogin(BaseModel):
+
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+
+    password: str = Field(
+        min_length=1,
+        max_length=128
+    )
 
 
-# Database dependency
+# ==========================================
+# DATABASE DEPENDENCY
+# ==========================================
 
 def get_db():
+
     db = SessionLocal()
 
     try:
         yield db
+
     finally:
         db.close()
 
 
-# Request origin protection
+# ==========================================
+# REQUEST ORIGIN PROTECTION
+# ==========================================
 
 def check_origin(request: Request):
-    origin = request.headers.get("origin")
-    expected_origin = str(request.base_url).rstrip("/")
 
-    if origin and origin != expected_origin:
+    origin = request.headers.get("origin")
+
+    expected_origin = str(
+        request.base_url
+    ).rstrip("/")
+
+    configured_origin = os.environ.get(
+        "APPLYTRACK_ORIGIN",
+        ""
+    ).rstrip("/")
+
+    render_origin = os.environ.get(
+        "RENDER_EXTERNAL_URL",
+        ""
+    ).rstrip("/")
+
+    allowed_origins = {
+        configured_origin or render_origin or expected_origin
+    }
+
+    if origin and origin not in allowed_origins:
+
         raise HTTPException(
             status_code=403,
             detail="Request origin is not allowed"
         )
 
     if request.headers.get("sec-fetch-site") == "cross-site":
+
         raise HTTPException(
             status_code=403,
             detail="Cross-site request is not allowed"
         )
 
 
-# Get current logged-in user
+# ==========================================
+# CURRENT USER AUTHENTICATION
+# ==========================================
 
 def get_current_user(
     request: Request,
     db: Session = Depends(get_db)
 ):
+
     user_id = request.session.get("user_id")
 
     if user_id is None:
+
         raise HTTPException(
             status_code=401,
             detail="Please log in first"
@@ -169,6 +364,7 @@ def get_current_user(
     ).first()
 
     if user is None:
+
         request.session.clear()
 
         raise HTTPException(
@@ -179,19 +375,23 @@ def get_current_user(
     return user
 
 
-# Get application owned by current user
+# ==========================================
+# APPLICATION OWNERSHIP PROTECTION
+# ==========================================
 
 def get_owned_application(
     application_id: int,
     user: User,
     db: Session
 ):
+
     application = db.query(Application).filter(
         Application.id == application_id,
         Application.user_id == user.id
     ).first()
 
     if application is None:
+
         raise HTTPException(
             status_code=404,
             detail="Application not found"
@@ -200,47 +400,100 @@ def get_owned_application(
     return application
 
 
-# Validate application details
+# ==========================================
+# APPLICATION VALIDATION
+# ==========================================
 
 def validate_application(
     company: str,
     role: str,
     location: str,
-    stipend: int
+    stipend: int,
+    notes: str | None = None
 ):
+
     if (
         not company.strip()
         or not role.strip()
         or not location.strip()
     ):
+
         raise HTTPException(
             status_code=400,
             detail="Fields cannot be empty"
         )
 
+    if len(company.strip()) > 200:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Company name is too long"
+        )
+
+    if len(role.strip()) > 200:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Job role is too long"
+        )
+
+    if len(location.strip()) > 200:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Location is too long"
+        )
+
+    if notes and len(notes) > 2000:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Notes cannot exceed 2000 characters"
+        )
+
     if stipend < 0:
+
         raise HTTPException(
             status_code=400,
             detail="Stipend cannot be negative"
         )
 
     if stipend > 9007199254740991:
+
         raise HTTPException(
             status_code=400,
             detail="Stipend amount is too large"
         )
 
 
-# Dashboard page
+# ==========================================
+# HEALTH CHECK
+# ==========================================
+
+@app.get("/health")
+def health_check():
+
+    return {
+        "status": "healthy",
+        "application": "ApplyTrack",
+        "version": "1.0.0"
+    }
+
+
+# ==========================================
+# DASHBOARD PAGE
+# ==========================================
 
 @app.get("/")
 def home(
     request: Request,
     db: Session = Depends(get_db)
 ):
+
     user_id = request.session.get("user_id")
 
     if user_id is None:
+
         return RedirectResponse(
             url="/login",
             status_code=303
@@ -251,6 +504,7 @@ def home(
     ).first()
 
     if user is None:
+
         request.session.clear()
 
         return RedirectResponse(
@@ -265,10 +519,13 @@ def home(
     )
 
 
-# Registration page
+# ==========================================
+# REGISTRATION PAGE
+# ==========================================
 
 @app.get("/register")
 def registration_page(request: Request):
+
     return templates.TemplateResponse(
         request=request,
         name="register.html",
@@ -276,33 +533,43 @@ def registration_page(request: Request):
     )
 
 
-# Register new user
+# ==========================================
+# REGISTER USER
+# ==========================================
 
 @app.post(
     "/register",
     status_code=201,
-    dependencies=[Depends(check_origin)]
+    dependencies=[
+        Depends(check_origin),
+        Depends(limit_registration)
+    ]
 )
 def register_user(
     user: UserRegister,
     db: Session = Depends(get_db)
 ):
+
     full_name = user.full_name.strip()
+
     email = str(user.email).strip().lower()
 
     if len(full_name) < 2:
+
         raise HTTPException(
             status_code=400,
             detail="Please enter a valid full name"
         )
 
     if len(email) > 255:
+
         raise HTTPException(
             status_code=400,
             detail="Email address is too long"
         )
 
     if user.password != user.confirm_password:
+
         raise HTTPException(
             status_code=400,
             detail="Passwords do not match"
@@ -313,12 +580,15 @@ def register_user(
     ).first()
 
     if existing_user:
+
         raise HTTPException(
             status_code=409,
             detail="Email is already registered"
         )
 
-    hashed_password = password_hash.hash(user.password)
+    hashed_password = password_hash.hash(
+        user.password
+    )
 
     new_user = User(
         full_name=full_name,
@@ -327,11 +597,13 @@ def register_user(
     )
 
     try:
+
         db.add(new_user)
         db.commit()
         db.refresh(new_user)
 
     except IntegrityError:
+
         db.rollback()
 
         raise HTTPException(
@@ -345,21 +617,26 @@ def register_user(
     }
 
 
-# Login page
+# ==========================================
+# LOGIN PAGE
+# ==========================================
 
 @app.get("/login")
 def login_page(
     request: Request,
     db: Session = Depends(get_db)
 ):
+
     user_id = request.session.get("user_id")
 
     if user_id is not None:
+
         user = db.query(User).filter(
             User.id == user_id
         ).first()
 
         if user:
+
             return RedirectResponse(
                 url="/",
                 status_code=303
@@ -374,24 +651,42 @@ def login_page(
     )
 
 
-# Login user
+# ==========================================
+# LOGIN USER
+# ==========================================
 
 @app.post(
     "/login",
-    dependencies=[Depends(check_origin)]
+    dependencies=[
+        Depends(check_origin),
+        Depends(limit_login)
+    ]
 )
 def login_user(
     credentials: UserLogin,
     request: Request,
     db: Session = Depends(get_db)
 ):
-    email = str(credentials.email).strip().lower()
+
+    email = str(
+        credentials.email
+    ).strip().lower()
+
+    enforce_rate_limit(
+        f"account:{email}",
+        limit=10,
+        window=300
+    )
 
     user = db.query(User).filter(
         User.email == email
     ).first()
 
-    stored_hash = user.hashed_password if user else DUMMY_HASH
+    stored_hash = (
+        user.hashed_password
+        if user
+        else DUMMY_HASH
+    )
 
     valid_password = password_hash.verify(
         credentials.password,
@@ -399,12 +694,14 @@ def login_user(
     )
 
     if user is None or not valid_password:
+
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password"
         )
 
     request.session.clear()
+
     request.session["user_id"] = user.id
 
     return {
@@ -413,13 +710,16 @@ def login_user(
     }
 
 
-# Logout user
+# ==========================================
+# LOGOUT USER
+# ==========================================
 
 @app.post(
     "/logout",
     dependencies=[Depends(check_origin)]
 )
 def logout_user(request: Request):
+
     request.session.clear()
 
     return RedirectResponse(
@@ -428,12 +728,15 @@ def logout_user(request: Request):
     )
 
 
-# Current user details
+# ==========================================
+# CURRENT USER DETAILS
+# ==========================================
 
 @app.get("/me")
 def current_user(
     user: User = Depends(get_current_user)
 ):
+
     return {
         "id": user.id,
         "full_name": user.full_name,
@@ -441,7 +744,9 @@ def current_user(
     }
 
 
-# Add application
+# ==========================================
+# ADD APPLICATION
+# ==========================================
 
 @app.post(
     "/applications",
@@ -457,11 +762,13 @@ def add_application(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
     validate_application(
         company,
         role,
         location,
-        stipend
+        stipend,
+        notes
     )
 
     new_application = Application(
@@ -476,7 +783,9 @@ def add_application(
     )
 
     db.add(new_application)
+
     db.commit()
+
     db.refresh(new_application)
 
     return {
@@ -484,13 +793,16 @@ def add_application(
     }
 
 
-# Get current user's applications
+# ==========================================
+# GET USER APPLICATIONS
+# ==========================================
 
 @app.get("/applications")
 def get_applications(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
     applications = db.query(Application).filter(
         Application.user_id == user.id
     ).order_by(
@@ -500,7 +812,9 @@ def get_applications(
     return applications
 
 
-# Update application status
+# ==========================================
+# UPDATE APPLICATION STATUS
+# ==========================================
 
 @app.put(
     "/applications/{application_id}",
@@ -518,6 +832,7 @@ def update_application_status(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
     application = get_owned_application(
         application_id,
         user,
@@ -527,6 +842,7 @@ def update_application_status(
     application.status = new_status
 
     db.commit()
+
     db.refresh(application)
 
     return {
@@ -534,7 +850,9 @@ def update_application_status(
     }
 
 
-# Edit application details
+# ==========================================
+# EDIT APPLICATION
+# ==========================================
 
 @app.put(
     "/applications/{application_id}/details",
@@ -551,6 +869,7 @@ def edit_application(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
     application = get_owned_application(
         application_id,
         user,
@@ -561,21 +880,28 @@ def edit_application(
         company,
         role,
         location,
-        stipend
+        stipend,
+        notes
     )
 
     application.company = company.strip()
+
     application.role = role.strip()
+
     application.location = location.strip()
+
     application.stipend = stipend
 
     if applied_date is not None:
+
         application.applied_date = applied_date
 
     if notes is not None:
+
         application.notes = notes.strip()
 
     db.commit()
+
     db.refresh(application)
 
     return {
@@ -583,7 +909,9 @@ def edit_application(
     }
 
 
-# Delete application
+# ==========================================
+# DELETE APPLICATION
+# ==========================================
 
 @app.delete(
     "/applications/{application_id}",
@@ -594,6 +922,7 @@ def delete_application(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
     application = get_owned_application(
         application_id,
         user,
@@ -601,6 +930,7 @@ def delete_application(
     )
 
     db.delete(application)
+
     db.commit()
 
     return {

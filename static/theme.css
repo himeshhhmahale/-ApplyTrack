@@ -1,0 +1,669 @@
+ 
+/* ========================================
+   APPLYTRACK - PREMIUM DARK THEME V2
+======================================== */
+
+:root {
+    --theme-transition: 0.25s ease;
+}
+
+/* Dark Theme Variables */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --background: #0b1120;
+    --surface: #111827;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border: #263449;
+
+    --dark-surface: #111827;
+    --dark-elevated: #1e293b;
+    --dark-input: #0f172a;
+    --dark-hover: #253247;
+}
+
+/* Main Layout */
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app-layout,
+html[data-theme="dark"] .main-content {
+    background: #0b1120;
+    color: #f1f5f9;
+}
+
+/* Sidebar */
+
+html[data-theme="dark"] .sidebar {
+    background: #111827;
+    border-color: #263449;
+}
+
+html[data-theme="dark"] .sidebar-footer {
+    border-color: #263449;
+}
+
+html[data-theme="dark"] .nav-link {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .nav-link:hover {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .nav-link.active {
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .brand-name,
+html[data-theme="dark"] .workspace-name {
+    color: #f1f5f9;
+}
+
+/* Sidebar Profile Overflow Fix */
+
+.workspace-details {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.workspace-name,
+.workspace-description {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.workspace-avatar {
+    flex-shrink: 0;
+}
+
+html[data-theme="dark"] .workspace-avatar {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+/* Logout Button */
+
+html[data-theme="dark"] .sidebar-footer form button,
+html[data-theme="dark"] .logout-btn,
+html[data-theme="dark"] .logout-button {
+    background: rgba(239, 68, 68, 0.10);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .sidebar-footer form button:hover,
+html[data-theme="dark"] .logout-btn:hover,
+html[data-theme="dark"] .logout-button:hover {
+    background: rgba(239, 68, 68, 0.20);
+    color: #fecaca;
+}
+
+/* Dashboard Panels */
+
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .form-panel,
+html[data-theme="dark"] .applications-panel,
+html[data-theme="dark"] .analytics-panel,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .selection-rate-card {
+    background: #111827;
+    border-color: #263449;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Dashboard Icon Backgrounds */
+
+html[data-theme="dark"] .stat-card .stat-icon {
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .stat-card:nth-child(2) .stat-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+html[data-theme="dark"] .stat-card:nth-child(3) .stat-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+html[data-theme="dark"] .stat-card:nth-child(4) .stat-icon {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+}
+
+html[data-theme="dark"] .stat-icon svg {
+    color: inherit;
+}
+
+html[data-theme="dark"] .stat-footer {
+    border-color: #263449;
+}
+
+/* Typography */
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .stat-value,
+html[data-theme="dark"] .company-name,
+html[data-theme="dark"] .selection-rate-value {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .stat-description,
+html[data-theme="dark"] .company-role,
+html[data-theme="dark"] .chart-description,
+html[data-theme="dark"] .workspace-description,
+html[data-theme="dark"] .brand-subtitle,
+html[data-theme="dark"] .nav-label,
+html[data-theme="dark"] .optional-label {
+    color: #94a3b8;
+}
+
+/* Forms and Inputs */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-textarea,
+html[data-theme="dark"] .table-search-input,
+html[data-theme="dark"] .table-filter-select {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+}
+
+html[data-theme="dark"] .form-label {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .required-note {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .input-icon,
+html[data-theme="dark"] .table-search-icon,
+html[data-theme="dark"] .table-filter-icon,
+html[data-theme="dark"] .filter-chevron {
+    color: #94a3b8;
+}
+
+/* Primary Buttons */
+
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .primary-btn,
+html[data-theme="dark"] button[type="submit"]:not(.logout-btn):not(.logout-button) {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .sidebar-footer form button[type="submit"] {
+    background: rgba(239, 68, 68, 0.10);
+    color: #fca5a5;
+}
+
+/* Cancel and Secondary Buttons */
+
+html[data-theme="dark"] .cancel-btn,
+html[data-theme="dark"] .btn-cancel,
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] #cancelEditButton,
+html[data-theme="dark"] #cancelEditBtn,
+html[data-theme="dark"] #cancelEdit {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .cancel-btn:hover,
+html[data-theme="dark"] .btn-cancel:hover,
+html[data-theme="dark"] .secondary-btn:hover,
+html[data-theme="dark"] .btn-secondary:hover,
+html[data-theme="dark"] #cancelEditButton:hover,
+html[data-theme="dark"] #cancelEditBtn:hover {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+/* Form Feedback */
+
+html[data-theme="dark"] .form-message.is-success {
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border-color: #166534;
+}
+
+html[data-theme="dark"] .form-message.is-error {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border-color: #991b1b;
+}
+
+html[data-theme="dark"] .field-error {
+    color: #fca5a5;
+}
+
+html[data-theme="dark"] .is-invalid {
+    border-color: #f87171;
+}
+
+/* Application Table */
+
+html[data-theme="dark"] .applications-table-container,
+html[data-theme="dark"] .table-container,
+html[data-theme="dark"] .applications-table {
+    background: #111827;
+    border-color: #263449;
+}
+
+html[data-theme="dark"] .applications-table th {
+    background: #1e293b;
+    color: #94a3b8;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .applications-table td {
+    background: transparent;
+    color: #e2e8f0;
+    border-color: #263449;
+}
+
+html[data-theme="dark"] .applications-table tbody tr:hover {
+    background: #1e293b;
+}
+
+html[data-theme="dark"] .applications-table-footer,
+html[data-theme="dark"] .table-empty-state {
+    background: #111827;
+    border-color: #263449;
+}
+
+html[data-theme="dark"] .notes-cell,
+html[data-theme="dark"] .date-cell {
+    color: #94a3b8;
+}
+
+/* Application Status Colors */
+
+html[data-theme="dark"] .status-applied {
+    background: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+    border-color: rgba(59, 130, 246, 0.30);
+}
+
+html[data-theme="dark"] .status-assessment {
+    background: rgba(168, 85, 247, 0.14);
+    color: #d8b4fe;
+    border-color: rgba(168, 85, 247, 0.30);
+}
+
+html[data-theme="dark"] .status-interview {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.30);
+}
+
+html[data-theme="dark"] .status-selected {
+    background: rgba(34, 197, 94, 0.14);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.30);
+}
+
+html[data-theme="dark"] .status-rejected {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.30);
+}
+
+/* Company Avatar Colors */
+
+html[data-theme="dark"] .avatar-indigo {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+html[data-theme="dark"] .avatar-blue {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .avatar-green {
+    background: #14532d;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .avatar-orange {
+    background: #78350f;
+    color: #fcd34d;
+}
+
+html[data-theme="dark"] .avatar-purple {
+    background: #4c1d95;
+    color: #d8b4fe;
+}
+
+html[data-theme="dark"] .avatar-pink {
+    background: #831843;
+    color: #f9a8d4;
+}
+
+/* Recent Applications */
+
+html[data-theme="dark"] .recent-item {
+    background: #111827;
+    border-color: #263449;
+}
+
+html[data-theme="dark"] .recent-item:hover {
+    background: #1e293b;
+}
+
+/* Analytics */
+
+html[data-theme="dark"] .chart-footer,
+html[data-theme="dark"] .selection-rate-footer {
+    border-color: #263449;
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .selection-progress {
+    background: #263449;
+}
+
+html[data-theme="dark"] .legend-label {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .chart-container {
+    background: transparent;
+}
+
+/* Kanban Board */
+
+html[data-theme="dark"] .kanban-column {
+    background: #0f172a;
+    border-right-color: #263449;
+    border-bottom-color: #263449;
+    border-left-color: #263449;
+}
+
+html[data-theme="dark"] .kanban-column-header {
+    border-bottom-color: #334155;
+}
+
+html[data-theme="dark"] .kanban-count {
+    background: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .kanban-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="dark"] .kanban-card:hover {
+    border-color: #6366f1;
+}
+
+html[data-theme="dark"] .kanban-card p,
+html[data-theme="dark"] .kanban-card span {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .kanban-card .company-avatar {
+    color: #c7d2fe;
+    background: #312e81;
+}
+
+/* Kanban Notes */
+
+html[data-theme="dark"] .kanban-card .kanban-notes,
+html[data-theme="dark"] .kanban-card .kanban-card-notes,
+html[data-theme="dark"] .kanban-card [class*="notes"] {
+    background: #0f172a;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+/* Kanban Stipend */
+
+html[data-theme="dark"] .kanban-card .kanban-stipend,
+html[data-theme="dark"] .kanban-card [class*="stipend"] {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+/* Kanban Status Dropdown */
+
+html[data-theme="dark"] .kanban-move-select {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Kanban View Details Button */
+
+html[data-theme="dark"] .kanban-edit-button {
+    background: rgba(99, 102, 241, 0.18);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.25);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .kanban-edit-button:hover {
+    background: rgba(99, 102, 241, 0.30);
+    color: #e0e7ff;
+}
+
+/* Kanban Empty Columns */
+
+html[data-theme="dark"] .kanban-empty,
+html[data-theme="dark"] .kanban-empty-state {
+    background: transparent;
+    border-color: #475569;
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .kanban-hint {
+    background: rgba(99, 102, 241, 0.12);
+    color: #a5b4fc;
+    border-color: #3730a3;
+}
+
+html[data-theme="dark"] .kanban-column.is-drop-target {
+    background: rgba(99, 102, 241, 0.15);
+    outline: 2px dashed #818cf8;
+    outline-offset: -2px;
+}
+
+/* Table and Board Switcher */
+
+html[data-theme="dark"] .application-view-switcher {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .view-switch-btn {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .view-switch-btn.active {
+    background: #334155;
+    color: #c7d2fe;
+}
+
+/* Action Buttons */
+
+html[data-theme="dark"] .export-btn,
+html[data-theme="dark"] .icon-action-btn,
+html[data-theme="dark"] .clear-search-btn,
+html[data-theme="dark"] .menu-toggle,
+html[data-theme="dark"] #resetFiltersButton {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .icon-action-btn:hover,
+html[data-theme="dark"] .export-btn:hover {
+    background: #334155;
+}
+
+html[data-theme="dark"] .edit-btn {
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .delete-btn {
+    color: #fca5a5;
+}
+
+/* Theme Toggle Button */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #475569;
+    cursor: pointer;
+    transition: var(--theme-transition);
+}
+
+.theme-toggle:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+    border-color: #c7d2fe;
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background: #1e293b;
+    color: #fbbf24;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: #334155;
+    color: #fde68a;
+}
+
+/* Scrollbars */
+
+html[data-theme="dark"] {
+    scrollbar-color: #475569 #0f172a;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+/* Smooth Theme Transitions */
+
+body,
+.sidebar,
+.main-content,
+.stat-card,
+.panel,
+.form-panel,
+.chart-card,
+.kanban-card,
+.kanban-column,
+.applications-panel,
+.theme-toggle {
+    transition:
+        background-color var(--theme-transition),
+        color var(--theme-transition),
+        border-color var(--theme-transition);
+}
+
+/* Mobile Support */
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+
+    .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .sidebar,
+    .main-content,
+    .stat-card,
+    .panel,
+    .form-panel,
+    .chart-card,
+    .kanban-card,
+    .kanban-column,
+    .applications-panel,
+    .theme-toggle {
+        transition: none;
+    }
+}

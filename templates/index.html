@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/kanban.css">
+    <link rel="stylesheet" href="/static/theme.css">
+    <script src="/static/theme.js"></script>
 
     <style>
         .sidebar-footer {
@@ -263,8 +265,12 @@
             <!-- Page Header -->
 
             <header class="page-header" id="dashboardSection">
+    
+
 
                 <div class="header-left">
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+
 
                     <button type="button"
                         class="menu-toggle"
@@ -1185,6 +1191,7 @@
                     </div>
 
                     <div class="applications-header-actions">
+    
 
                         <div class="application-view-switcher"
                             role="group"

@@ -1583,6 +1583,11 @@ function displayApplications() {
     list.replaceChildren(fragment);
 
     updateTableState(filtered.length);
+
+    // Synchronize Kanban board
+    if (window.ApplyTrackKanban) {
+        window.ApplyTrackKanban.render();
+    }
 }
 
 // UPDATE APPLICATION STATUS

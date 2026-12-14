@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/kanban.css">
 
     <style>
         .sidebar-footer {
@@ -1183,6 +1184,28 @@
 
                     </div>
 
+                    <div class="applications-header-actions">
+
+                        <div class="application-view-switcher"
+                            role="group"
+                            aria-label="Application view">
+
+                            <button type="button"
+                                id="tableViewButton"
+                                class="view-switch-btn active"
+                                aria-pressed="true">
+                                Table
+                            </button>
+
+                            <button type="button"
+                                id="kanbanViewButton"
+                                class="view-switch-btn"
+                                aria-pressed="false">
+                                Board
+                            </button>
+
+                        </div>
+
                     <button type="button"
                         class="export-btn"
                         id="exportButton"
@@ -1200,6 +1223,7 @@
                         <span>Export CSV</span>
 
                     </button>
+                    </div>
 
                 </div>
 
@@ -1339,6 +1363,22 @@
 
                     </button>
 
+                </div>
+
+                <!-- Kanban Board -->
+
+                <div class="kanban-hint"
+                    id="kanbanHint" hidden>
+                    Drag applications between columns or use the
+                    status dropdown to update their progress.
+                </div>
+
+                <div class="kanban-board"
+                    id="kanbanBoard"
+                    role="region"
+                    aria-label="Application Kanban board"
+                    tabindex="0"
+                    hidden>
                 </div>
 
                 <!-- Applications Data Table -->
@@ -1540,6 +1580,7 @@
     <!-- External JavaScript -->
 
     <script src="/static/script.js"></script>
+    <script src="/static/kanban.js"></script>
 
 </body>
 </html>

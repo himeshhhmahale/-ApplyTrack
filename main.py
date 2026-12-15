@@ -22,6 +22,7 @@ from pwdlib import PasswordHash
 from database import engine, SessionLocal, Base
 from models.application import Application
 from models.user import User
+from models.interview import Interview
 
 
 # ==========================================
@@ -929,6 +930,16 @@ def delete_application(
         db
     )
 
+    linked_interview = db.query(Interview).filter(
+        Interview.application_id == application.id
+    ).first()
+
+    if linked_interview is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="Delete linked interviews before deleting this application."
+        )
+
     db.delete(application)
 
     db.commit()
@@ -936,3 +947,36 @@ def delete_application(
     return {
         "message": "Application deleted successfully!"
     }
+
+
+from interview_routes import create_interview_router
+
+app.include_router(
+    create_interview_router(
+        get_db,
+        get_current_user,
+        check_origin
+    )
+)
+
+
+# ========================================
+# DATABASE INTEGRITY ERROR HANDLER
+# ========================================
+
+@app.exception_handler(IntegrityError)
+async def database_integrity_error_handler(
+    request: Request,
+    exc: IntegrityError
+):
+    return JSONResponse(
+        status_code=409,
+        content={
+            "detail": (
+                "This operation conflicts with existing "
+                "database records. Refresh the page "
+                "and try again."
+            )
+        }
+    )
+

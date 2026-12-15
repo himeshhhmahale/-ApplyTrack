@@ -1,21 +1,14 @@
 import os
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
-
-
-# Database configuration
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL",
     "sqlite:///./applytrack.db"
 )
 
-
-# PostgreSQL URL compatibility
-
 if DATABASE_URL.startswith("postgres://"):
-
     DATABASE_URL = DATABASE_URL.replace(
         "postgres://",
         "postgresql+psycopg://",
@@ -23,27 +16,34 @@ if DATABASE_URL.startswith("postgres://"):
     )
 
 elif DATABASE_URL.startswith("postgresql://"):
-
     DATABASE_URL = DATABASE_URL.replace(
         "postgresql://",
         "postgresql+psycopg://",
         1
     )
 
-
-# Create database engine
-
 if DATABASE_URL.startswith("sqlite"):
-
     engine = create_engine(
         DATABASE_URL,
         connect_args={
-            "check_same_thread": False
+            "check_same_thread": False,
+            "timeout": 30
         }
     )
 
-else:
+    @event.listens_for(engine, "connect")
+    def enable_sqlite_foreign_keys(
+        dbapi_connection,
+        connection_record
+    ):
+        cursor = dbapi_connection.cursor()
 
+        try:
+            cursor.execute("PRAGMA foreign_keys = ON")
+        finally:
+            cursor.close()
+
+else:
     engine = create_engine(
         DATABASE_URL,
         pool_pre_ping=True,
@@ -52,16 +52,10 @@ else:
         max_overflow=5
     )
 
-
-# Database session
-
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine
 )
-
-
-# Base model
 
 Base = declarative_base()

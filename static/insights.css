@@ -1,0 +1,882 @@
+/* ========================================
+   SMART CAREER INSIGHTS
+======================================== */
+
+.insights-section {
+    margin-top: 28px;
+    scroll-margin-top: 24px;
+}
+
+.insights-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    color: var(--text-primary);
+}
+
+.insights-section *,
+.insights-section *::before,
+.insights-section *::after {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.insights-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.insights-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.insights-heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #eef2ff;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.insights-heading-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.insights-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: var(--text-primary);
+}
+
+.insights-heading p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.insights-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+.insights-refresh-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.insights-refresh-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.insights-refresh-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* ========================================
+   OVERVIEW GRID
+======================================== */
+
+.insights-overview-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 0;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.insight-card:hover {
+    border-color: #a5b4fc;
+    box-shadow: 0 5px 18px rgba(79, 70, 229, 0.05);
+}
+
+.insight-card-title {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.insight-card-subtitle {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 5px 0 0;
+}
+
+/* ========================================
+   CAREER SCORE
+======================================== */
+
+.insight-score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.insight-score-card .insight-card-title {
+    align-self: flex-start;
+}
+
+.insight-score-ring {
+    --score: 0;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #6366f1 calc(var(--score) * 1%),
+        #eef2ff 0
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px auto 16px;
+}
+
+.insight-score-inner {
+    width: 126px;
+    height: 126px;
+    background: var(--surface);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.insight-score-value {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.insight-score-total {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.insight-score-label {
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.insight-score-breakdown {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.insight-breakdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.insight-breakdown-row strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.insight-breakdown-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    background: #eef2ff;
+    overflow: hidden;
+}
+
+.insight-breakdown-fill {
+    height: 100%;
+    width: 0;
+    background: #6366f1;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.insight-breakdown-fill.pipeline {
+    background: #0ea5e9;
+}
+
+.insight-breakdown-fill.tracking {
+    background: #14b8a6;
+}
+
+/* ========================================
+   WEEKLY GOAL
+======================================== */
+
+.insight-goal-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.insight-goal-value span {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.insight-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #eef2ff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0 10px;
+}
+
+.insight-progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #4f46e5,
+        #818cf8
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.insight-goal-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.insight-goal-meta strong {
+    color: var(--primary);
+}
+
+.insight-week-comparison {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+}
+
+.insight-week-comparison p {
+    margin: 0 0 7px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.insight-week-comparison strong {
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+.insight-goal-message {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   PERFORMANCE METRICS
+======================================== */
+
+.insight-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.insight-metric-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.insight-metric-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.insight-metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.insight-metric-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.insight-metric-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.insight-metric-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.insight-metric-icon.orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.insight-metric-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.insight-metric-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.insight-metric-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.insight-metric-value {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   ACTIVITY CHART
+======================================== */
+
+.insights-chart-card {
+    margin-bottom: 22px;
+}
+
+.insights-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.insights-chart-header h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.insights-chart-header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.insights-chart-period {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.insights-chart-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    min-width: 0;
+}
+
+.insights-chart-container canvas {
+    max-width: 100%;
+}
+
+/* ========================================
+   RECOMMENDATIONS
+======================================== */
+
+.insights-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+}
+
+.insights-recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.insight-recommendation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.insight-recommendation:hover {
+    border-color: #a5b4fc;
+}
+
+.insight-recommendation-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.insight-recommendation-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.insight-recommendation.warning
+.insight-recommendation-icon {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.insight-recommendation.success
+.insight-recommendation-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.insight-recommendation-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.insight-recommendation-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.insight-recommendation-content p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   FOLLOW-UP APPLICATIONS
+======================================== */
+
+.insights-followup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.insight-followup-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.insight-company-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.insight-followup-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.insight-followup-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.insight-followup-role {
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.insight-pending-badge {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ========================================
+   EMPTY, LOADING AND ERROR STATES
+======================================== */
+
+.insights-empty-state {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.insights-empty-state svg {
+    display: block;
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 12px;
+    color: var(--primary);
+}
+
+.insights-loading {
+    padding: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.insights-message {
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.insights-message.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.insights-message.success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.insights-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.insights-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.insights-footer-note svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.insights-section button:focus-visible,
+.insights-section a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.insights-section [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+html[data-theme="dark"] .insights-heading-icon,
+html[data-theme="dark"] .insight-score-label,
+html[data-theme="dark"] .insights-chart-period,
+html[data-theme="dark"] .insight-company-avatar,
+html[data-theme="dark"] .insight-recommendation-icon {
+    background: rgba(99, 102, 241, 0.16);
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .insight-score-ring {
+    background: conic-gradient(
+        #818cf8 calc(var(--score) * 1%),
+        #263449 0
+    );
+}
+
+html[data-theme="dark"] .insight-progress-track,
+html[data-theme="dark"] .insight-breakdown-track {
+    background: #263449;
+}
+
+html[data-theme="dark"] .insight-week-comparison,
+html[data-theme="dark"] .insight-recommendation {
+    background: #0f172a;
+}
+
+html[data-theme="dark"] .insight-metric-icon.green,
+html[data-theme="dark"]
+.insight-recommendation.success
+.insight-recommendation-icon {
+    background: rgba(22, 163, 74, 0.15);
+    color: #86efac;
+}
+
+html[data-theme="dark"] .insight-metric-icon.orange,
+html[data-theme="dark"]
+.insight-recommendation.warning
+.insight-recommendation-icon {
+    background: rgba(234, 88, 12, 0.15);
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .insight-metric-icon.purple {
+    background: rgba(124, 58, 237, 0.18);
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .insight-metric-icon.blue {
+    background: rgba(37, 99, 235, 0.18);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .insight-pending-badge {
+    background: rgba(234, 88, 12, 0.12);
+    border-color: rgba(234, 88, 12, 0.3);
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .insights-message.error {
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    border-color: rgba(220, 38, 38, 0.3);
+}
+
+html[data-theme="dark"] .insights-message.success {
+    background: rgba(22, 163, 74, 0.12);
+    color: #86efac;
+    border-color: rgba(22, 163, 74, 0.3);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .insights-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .insight-performance-card {
+        grid-column: 1 / -1;
+    }
+
+    .insight-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .insight-metric-row {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .insights-panel {
+        padding: 18px;
+    }
+
+    .insights-overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insights-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insights-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .insights-refresh-btn {
+        align-self: flex-end;
+    }
+
+    .insights-heading h2 {
+        font-size: 18px;
+    }
+
+    .insights-chart-container {
+        height: 220px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .insights-panel {
+        padding: 14px;
+    }
+
+    .insight-card {
+        padding: 15px;
+    }
+
+    .insights-heading-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .insights-heading {
+        align-items: flex-start;
+    }
+
+    .insight-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insight-metric-row {
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .insights-chart-container {
+        height: 200px;
+    }
+
+    .insight-followup-item {
+        flex-wrap: wrap;
+    }
+
+    .insight-pending-badge {
+        margin-left: 52px;
+    }
+
+    .insights-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .insights-section *,
+    .insights-section *::before,
+    .insights-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

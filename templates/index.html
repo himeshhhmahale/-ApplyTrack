@@ -99,6 +99,7 @@
             outline-offset: 3px;
         }
     </style>
+    <link rel="stylesheet" href="/static/insights.css">
 </head>
 
 <body>
@@ -223,6 +224,25 @@
     <span>Interview Calendar</span>
 
 </a>
+
+<a href="#smartInsightsSection" class="nav-link">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="20"
+         height="20"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <path d="M3 3v18h18"/>
+        <path d="M7 14l4-4 4 4 6-7"/>
+        <path d="M17 7h4v4"/>
+    </svg>
+    <span>Career Insights</span>
+</a>
+
 
 
             </nav>
@@ -1966,6 +1986,510 @@
 
 </section>
 
+
+<!-- ========================================
+     SMART CAREER INSIGHTS
+========================================= -->
+
+<section class="insights-section"
+         id="smartInsightsSection"
+         aria-labelledby="insightsTitle">
+
+    <div class="insights-panel">
+
+        <div class="insights-header">
+
+            <div class="insights-heading">
+
+                <div class="insights-heading-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 3v18h18"/>
+                        <path d="M7 14l4-4 4 4 6-7"/>
+                        <path d="M17 7h4v4"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2 id="insightsTitle">
+                        Smart Career Insights
+                    </h2>
+
+                    <p>
+                        Turn your application activity into
+                        actionable career insights.
+                    </p>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="insights-refresh-btn"
+                    id="insightsRefreshButton">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     aria-hidden="true">
+                    <path d="M20 7v5h-5"/>
+                    <path d="M4 17v-5h5"/>
+                    <path d="M6 8a7 7 0 0 1 12-2l2 6"/>
+                    <path d="M18 16a7 7 0 0 1-12 2l-2-6"/>
+                </svg>
+
+                Refresh Insights
+
+            </button>
+
+        </div>
+
+        <div id="insightsMessage"
+             class="insights-message"
+             role="alert"
+             hidden>
+        </div>
+
+        <div id="insightsLoading"
+             class="insights-loading"
+             role="status">
+
+            Analyzing your career activity...
+
+        </div>
+
+        <div id="insightsContent" hidden>
+
+            <!-- OVERVIEW CARDS -->
+
+            <div class="insights-overview-grid">
+
+                <!-- CAREER ACTIVITY SCORE -->
+
+                <article class="insight-card insight-score-card">
+
+                    <h3 class="insight-card-title">
+                        Career Activity Score
+                    </h3>
+
+                    <div class="insight-score-ring"
+                         id="insightScoreRing"
+                         role="img"
+                         aria-label="Career activity score">
+
+                        <div class="insight-score-inner">
+
+                            <strong class="insight-score-value"
+                                    id="insightScoreValue">
+                                0
+                            </strong>
+
+                            <span class="insight-score-total">
+                                out of 100
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <span class="insight-score-label"
+                          id="insightScoreLabel">
+                        Getting Started
+                    </span>
+
+                    <div class="insight-score-breakdown">
+
+                        <div>
+
+                            <div class="insight-breakdown-row">
+
+                                <span>Weekly Activity</span>
+
+                                <strong id="insightWeeklyPoints">
+                                    0/50
+                                </strong>
+
+                            </div>
+
+                            <div class="insight-breakdown-track">
+
+                                <div class="insight-breakdown-fill"
+                                     id="insightWeeklyBar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <div class="insight-breakdown-row">
+
+                                <span>Active Pipeline</span>
+
+                                <strong id="insightPipelinePoints">
+                                    0/30
+                                </strong>
+
+                            </div>
+
+                            <div class="insight-breakdown-track">
+
+                                <div class="insight-breakdown-fill pipeline"
+                                     id="insightPipelineBar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <div class="insight-breakdown-row">
+
+                                <span>Tracking Quality</span>
+
+                                <strong id="insightTrackingPoints">
+                                    0/20
+                                </strong>
+
+                            </div>
+
+                            <div class="insight-breakdown-track">
+
+                                <div class="insight-breakdown-fill tracking"
+                                     id="insightTrackingBar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- WEEKLY GOAL -->
+
+                <article class="insight-card">
+
+                    <h3 class="insight-card-title">
+                        Weekly Application Goal
+                    </h3>
+
+                    <p class="insight-card-subtitle"
+                       id="insightWeekPeriod">
+                        Current week
+                    </p>
+
+                    <div class="insight-goal-value">
+
+                        <strong id="insightWeeklyCompleted">
+                            0
+                        </strong>
+
+                        <span id="insightWeeklyTarget">
+                            / 10
+                        </span>
+
+                    </div>
+
+                    <p class="insight-card-subtitle">
+                        Applications tracked this week
+                    </p>
+
+                    <div class="insight-progress-track"
+                         id="insightGoalTrack"
+                         role="progressbar"
+                         aria-label="Weekly application goal"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="0">
+
+                        <div class="insight-progress-fill"
+                             id="insightGoalBar">
+                        </div>
+
+                    </div>
+
+                    <div class="insight-goal-meta">
+
+                        <strong id="insightWeeklyProgress">
+                            0%
+                        </strong>
+
+                        <span id="insightWeeklyRemaining">
+                            10 remaining
+                        </span>
+
+                    </div>
+
+                    <div class="insight-week-comparison">
+
+                        <p>Previous Week Applications</p>
+
+                        <strong id="insightPreviousWeek">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <p class="insight-goal-message"
+                       id="insightGoalMessage">
+                    </p>
+
+                </article>
+
+                <!-- PERFORMANCE METRICS -->
+
+                <article class="insight-card insight-performance-card">
+
+                    <h3 class="insight-card-title">
+                        Career Performance
+                    </h3>
+
+                    <div class="insight-metrics">
+
+                        <div class="insight-metric-row">
+
+                            <div class="insight-metric-icon green">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M8 12l3 3 5-6"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="insight-metric-info">
+
+                                <div class="insight-metric-label">
+                                    Selection Rate
+                                </div>
+
+                                <div class="insight-metric-value"
+                                     id="insightSelectionRate">
+                                    0%
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="insight-metric-row">
+
+                            <div class="insight-metric-icon purple">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+                                    <rect x="3" y="5"
+                                          width="18" height="14"
+                                          rx="2"/>
+                                    <path d="M8 5V3h8v2"/>
+                                    <path d="M3 11h18"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="insight-metric-info">
+
+                                <div class="insight-metric-label">
+                                    Recorded Interview Rate
+                                </div>
+
+                                <div class="insight-metric-value"
+                                     id="insightInterviewRate">
+                                    0%
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="insight-metric-row">
+
+                            <div class="insight-metric-icon orange">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="insight-metric-info">
+
+                                <div class="insight-metric-label">
+                                    Follow-ups to Review
+                                </div>
+
+                                <div class="insight-metric-value"
+                                     id="insightFollowupCount">
+                                    0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="insight-metric-row">
+
+                            <div class="insight-metric-icon blue">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+                                    <rect x="3" y="5"
+                                          width="18" height="16"
+                                          rx="2"/>
+                                    <path d="M8 3v4M16 3v4"/>
+                                    <path d="M3 10h18"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="insight-metric-info">
+
+                                <div class="insight-metric-label">
+                                    Upcoming Interviews
+                                </div>
+
+                                <div class="insight-metric-value"
+                                     id="insightUpcomingCount">
+                                    0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- APPLICATION ACTIVITY CHART -->
+
+            <article class="insight-card insights-chart-card">
+
+                <div class="insights-chart-header">
+
+                    <div>
+
+                        <h3>Application Activity</h3>
+
+                        <p>
+                            Understand your recent application patterns.
+                        </p>
+
+                    </div>
+
+                    <span class="insights-chart-period">
+                        Last 14 Days
+                    </span>
+
+                </div>
+
+                <div class="insights-chart-container">
+
+                    <canvas id="insightActivityChart"
+                            role="img"
+                            aria-label="Application activity chart">
+                    </canvas>
+
+                    <p id="insightActivityFallback"
+                       class="insight-card-subtitle"
+                       hidden>
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- RECOMMENDATIONS AND FOLLOW-UPS -->
+
+            <div class="insights-bottom-grid">
+
+                <article class="insight-card">
+
+                    <h3 class="insight-card-title">
+                        Personalized Recommendations
+                    </h3>
+
+                    <div class="insights-recommendations-list"
+                         id="insightRecommendations">
+                    </div>
+
+                </article>
+
+                <article class="insight-card">
+
+                    <h3 class="insight-card-title">
+                        Smart Follow-up Suggestions
+                    </h3>
+
+                    <div class="insights-followup-list"
+                         id="insightFollowupList">
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- INSIGHTS FOOTER -->
+
+            <div class="insights-footer">
+
+                <div class="insights-footer-note">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <span>
+                        Rule-based insights calculated from your
+                        application activity. Not a prediction
+                        of hiring success.
+                    </span>
+
+                </div>
+
+                <span id="insightLastUpdated">
+                    Waiting for insights...
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 </main>
 
     </div>
@@ -1980,5 +2504,6 @@
     <script src="/static/kanban.js"></script>
     <script src="/static/calendar.js"></script>
 
+    <script src="/static/insights.js"></script>
 </body>
 </html>

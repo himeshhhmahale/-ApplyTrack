@@ -980,3 +980,16 @@ async def database_integrity_error_handler(
         }
     )
 
+
+# ========================================
+# SMART CAREER INSIGHTS ROUTER
+# ========================================
+
+from insight_routes import create_insight_router
+
+app.include_router(
+    create_insight_router(
+        get_db,
+        get_current_user
+    )
+)

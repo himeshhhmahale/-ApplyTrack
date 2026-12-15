@@ -139,9 +139,13 @@ def run_tests():
         status, _ = request(
             client,
             "POST",
-            "/applications?company=TestCompany"
-            "&role=Developer&location=Mumbai"
-            "&stipend=15000"
+            "/applications",
+            {
+                "company": "TestCompany",
+                "role": "Developer",
+                "location": "Mumbai",
+                "stipend": 15000
+            }
         )
 
         if not check(

@@ -1,3 +1,4 @@
+from sqlalchemy import Index
 from sqlalchemy import (
     Column,
     Integer,
@@ -90,4 +91,8 @@ class Interview(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
+    )
+
+    __table_args__ = (
+        Index('ix_interviews_user_schedule', 'user_id', 'interview_date', 'interview_time'),
     )

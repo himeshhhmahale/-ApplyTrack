@@ -23,6 +23,7 @@ from database import engine, SessionLocal, Base
 from models.application import Application
 from models.user import User
 from models.interview import Interview
+from models.session import UserSession
 
 
 # ==========================================
@@ -30,6 +31,39 @@ from models.interview import Interview
 # ==========================================
 
 Base.metadata.create_all(bind=engine)
+
+# ==========================================
+# DATABASE PERFORMANCE INDEX MIGRATION
+# ==========================================
+
+def ensure_performance_indexes():
+
+    target_indexes = {
+        "ix_interviews_user_schedule",
+        "ix_user_sessions_user_expiry"
+    }
+
+    indexes = [
+        index
+        for model in (Interview, UserSession)
+        for index in model.__table__.indexes
+        if index.name in target_indexes
+    ]
+
+    if {index.name for index in indexes} != target_indexes:
+        raise RuntimeError("Performance index configuration missing.")
+
+    with engine.begin() as connection:
+
+        for index in indexes:
+            index.create(
+                bind=connection,
+                checkfirst=True
+            )
+
+ensure_performance_indexes()
+
+
 
 
 # ==========================================
@@ -346,22 +380,81 @@ def check_origin(request: Request):
 # CURRENT USER AUTHENTICATION
 # ==========================================
 
+
+# ==========================================
+# SECURE SESSION TOKEN HELPERS
+# ==========================================
+
+import secrets
+import hashlib
+from datetime import datetime, timedelta, timezone
+
+SESSION_DURATION_HOURS = 24
+
+
+def generate_session_token():
+    return secrets.token_urlsafe(32)
+
+
+def hash_session_token(token: str):
+    return hashlib.sha256(
+        token.encode("utf-8")
+    ).hexdigest()
+
+
+def create_user_session(user_id: int, db: Session):
+
+    token = generate_session_token()
+
+    now = datetime.now(timezone.utc)
+
+    session = UserSession(
+        user_id=user_id,
+        token_hash=hash_session_token(token),
+        expires_at=now + timedelta(
+            hours=SESSION_DURATION_HOURS
+        )
+    )
+
+    # Remove expired sessions for this user.
+    db.query(UserSession).filter(
+        UserSession.user_id == user_id,
+        UserSession.expires_at <= now
+    ).delete(synchronize_session=False)
+
+    db.add(session)
+    db.commit()
+
+    return token
+
+
 def get_current_user(
     request: Request,
     db: Session = Depends(get_db)
 ):
 
     user_id = request.session.get("user_id")
+    token = request.session.get("session_token")
 
-    if user_id is None:
+    if user_id is None or not isinstance(token, str):
+
+        request.session.clear()
 
         raise HTTPException(
             status_code=401,
-            detail="Please log in first"
+            detail="Please log in again."
         )
 
-    user = db.query(User).filter(
-        User.id == user_id
+    now = datetime.now(timezone.utc)
+
+    user = db.query(User).join(
+        UserSession,
+        UserSession.user_id == User.id
+    ).filter(
+        User.id == user_id,
+        UserSession.token_hash == hash_session_token(token),
+        UserSession.revoked_at.is_(None),
+        UserSession.expires_at > now
     ).first()
 
     if user is None:
@@ -370,10 +463,12 @@ def get_current_user(
 
         raise HTTPException(
             status_code=401,
-            detail="Invalid session. Please log in again."
+            detail="Invalid, expired or revoked session."
         )
 
     return user
+
+
 
 
 # ==========================================
@@ -459,7 +554,7 @@ def validate_application(
             detail="Stipend cannot be negative"
         )
 
-    if stipend > 9007199254740991:
+    if stipend > 2147483647:
 
         raise HTTPException(
             status_code=400,
@@ -491,22 +586,13 @@ def home(
     db: Session = Depends(get_db)
 ):
 
-    user_id = request.session.get("user_id")
+    try:
+        user = get_current_user(request, db)
 
-    if user_id is None:
+    except HTTPException as error:
 
-        return RedirectResponse(
-            url="/login",
-            status_code=303
-        )
-
-    user = db.query(User).filter(
-        User.id == user_id
-    ).first()
-
-    if user is None:
-
-        request.session.clear()
+        if error.status_code != 401:
+            raise
 
         return RedirectResponse(
             url="/login",
@@ -518,6 +604,7 @@ def home(
         name="index.html",
         context={"user": user}
     )
+
 
 
 # ==========================================
@@ -628,28 +715,25 @@ def login_page(
     db: Session = Depends(get_db)
 ):
 
-    user_id = request.session.get("user_id")
+    try:
+        get_current_user(request, db)
 
-    if user_id is not None:
+    except HTTPException as error:
 
-        user = db.query(User).filter(
-            User.id == user_id
-        ).first()
+        if error.status_code != 401:
+            raise
 
-        if user:
+        return templates.TemplateResponse(
+            request=request,
+            name="login.html",
+            context={}
+        )
 
-            return RedirectResponse(
-                url="/",
-                status_code=303
-            )
-
-        request.session.clear()
-
-    return templates.TemplateResponse(
-        request=request,
-        name="login.html",
-        context={}
+    return RedirectResponse(
+        url="/",
+        status_code=303
     )
+
 
 
 # ==========================================
@@ -701,9 +785,28 @@ def login_user(
             detail="Invalid email or password"
         )
 
+    # Revoke previous browser session
+    previous_token = request.session.get("session_token")
+    previous_user_id = request.session.get("user_id")
+
+    if isinstance(previous_token, str) and previous_user_id is not None:
+
+        db.query(UserSession).filter(
+            UserSession.user_id == previous_user_id,
+            UserSession.token_hash == hash_session_token(previous_token),
+            UserSession.revoked_at.is_(None)
+        ).update(
+            {"revoked_at": datetime.now(timezone.utc)},
+            synchronize_session=False
+        )
+
     request.session.clear()
 
     request.session["user_id"] = user.id
+    request.session["session_token"] = create_user_session(
+        user.id,
+        db
+    )
 
     return {
         "message": "Login successful!",
@@ -719,7 +822,29 @@ def login_user(
     "/logout",
     dependencies=[Depends(check_origin)]
 )
-def logout_user(request: Request):
+def logout_user(
+    request: Request,
+    db: Session = Depends(get_db)
+):
+
+    token = request.session.get("session_token")
+    user_id = request.session.get("user_id")
+
+    if isinstance(token, str) and user_id is not None:
+
+        active_session = db.query(UserSession).filter(
+            UserSession.user_id == user_id,
+            UserSession.token_hash == hash_session_token(token),
+            UserSession.revoked_at.is_(None)
+        ).first()
+
+        if active_session is not None:
+
+            active_session.revoked_at = datetime.now(
+                timezone.utc
+            )
+
+            db.commit()
 
     request.session.clear()
 
@@ -727,6 +852,7 @@ def logout_user(request: Request):
         url="/login",
         status_code=303
     )
+
 
 
 # ==========================================
@@ -749,20 +875,51 @@ def current_user(
 # ADD APPLICATION
 # ==========================================
 
+
+class ApplicationRequest(BaseModel):
+    model_config = {"extra": "forbid"}
+    company: str
+    role: str
+    location: str
+    stipend: int = Field(strict=True)
+    applied_date: date | None = None
+    notes: str | None = None
+
+
+class ApplicationStatusRequest(BaseModel):
+    model_config = {"extra": "forbid"}
+    new_status: Literal[
+        "Applied",
+        "Assessment",
+        "Interview",
+        "Selected",
+        "Rejected"
+    ]
+
+
 @app.post(
     "/applications",
     dependencies=[Depends(check_origin)]
 )
 def add_application(
-    company: str,
-    role: str,
-    location: str,
-    stipend: int,
-    applied_date: date | None = None,
-    notes: str | None = None,
+    payload: ApplicationRequest,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
+    company = payload.company
+    role = payload.role
+    location = payload.location
+    stipend = payload.stipend
+    applied_date = payload.applied_date
+
+    if applied_date is not None and applied_date > date.today():
+        raise HTTPException(
+            status_code=400,
+            detail="Application date cannot be in the future."
+        )
+
+    notes = payload.notes
 
     validate_application(
         company,
@@ -823,16 +980,12 @@ def get_applications(
 )
 def update_application_status(
     application_id: int,
-    new_status: Literal[
-        "Applied",
-        "Assessment",
-        "Interview",
-        "Selected",
-        "Rejected"
-    ],
+    payload: ApplicationStatusRequest,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
+    new_status = payload.new_status
 
     application = get_owned_application(
         application_id,
@@ -861,15 +1014,24 @@ def update_application_status(
 )
 def edit_application(
     application_id: int,
-    company: str,
-    role: str,
-    location: str,
-    stipend: int,
-    applied_date: date | None = None,
-    notes: str | None = None,
+    payload: ApplicationRequest,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):
+
+    company = payload.company
+    role = payload.role
+    location = payload.location
+    stipend = payload.stipend
+    applied_date = payload.applied_date
+
+    if applied_date is not None and applied_date > date.today():
+        raise HTTPException(
+            status_code=400,
+            detail="Application date cannot be in the future."
+        )
+
+    notes = payload.notes
 
     application = get_owned_application(
         application_id,

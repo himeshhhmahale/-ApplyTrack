@@ -428,10 +428,16 @@
             });
 
             const response = await fetch(
-                `/applications/${application.id}?${params}`,
-                {
-                    method: "PUT"
-                }
+                `/applications/${application.id}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    Object.fromEntries(params)
+                )
+            }
             );
 
             if (!response.ok) {

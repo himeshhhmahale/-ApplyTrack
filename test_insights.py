@@ -148,19 +148,20 @@ def add_application(
     notes="Test application notes"
 ):
 
-    params = urlencode({
+    params = {
         "company": company,
         "role": "Software Developer Intern",
         "location": "Mumbai",
         "stipend": 15000,
         "applied_date": applied_date.isoformat(),
         "notes": notes
-    })
+    }
 
     status, result = request(
         client,
         "POST",
-        f"/applications?{params}"
+        "/applications",
+        params
     )
 
     require(
@@ -198,8 +199,8 @@ def update_status(client, application_id, status):
     code, result = request(
         client,
         "PUT",
-        f"/applications/{application_id}"
-        f"?new_status={status}"
+        f"/applications/{application_id}",
+        {"new_status": status}
     )
 
     require(

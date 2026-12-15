@@ -450,7 +450,7 @@ function validateApplicationForm(isEdit = false) {
         addError(stipend, "Please enter a valid stipend.");
     } else if (!stipend.value.trim()) {
         addError(stipend, "Please enter a stipend amount.");
-    } else if (!Number.isSafeInteger(amount)) {
+    } else if (!(Number.isSafeInteger(amount) && amount <= 2147483647)) {
         addError(stipend, "Please enter a valid whole number.");
     } else if (amount < 0) {
         addError(stipend, "Stipend cannot be negative.");
@@ -1609,8 +1609,16 @@ async function updateApplicationStatus(application, select) {
         });
 
         const response = await fetch(
-            `/applications/${application.id}?${params}`,
-            { method: "PUT" }
+            `/applications/${application.id}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    Object.fromEntries(params)
+                )
+            }
         );
 
         if (!response.ok) {
@@ -1776,8 +1784,19 @@ async function addApplication(event) {
 
     try {
         const response = await fetch(
-            `/applications?${params}`,
-            { method: "POST" }
+            `/applications`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    {
+                        ...Object.fromEntries(params),
+                        stipend: Number(params.get("stipend"))
+                    }
+                )
+            }
         );
 
         if (!response.ok) {
@@ -1860,8 +1879,19 @@ async function saveEditedApplication(event) {
 
     try {
         const response = await fetch(
-            `/applications/${applicationId}/details?${params}`,
-            { method: "PUT" }
+            `/applications/${applicationId}/details`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    {
+                        ...Object.fromEntries(params),
+                        stipend: Number(params.get("stipend"))
+                    }
+                )
+            }
         );
 
         if (!response.ok) {

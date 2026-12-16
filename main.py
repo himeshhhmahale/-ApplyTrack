@@ -594,10 +594,7 @@ def home(
         if error.status_code != 401:
             raise
 
-        return RedirectResponse(
-            url="/login",
-            status_code=303
-        )
+        return templates.TemplateResponse(request=request, name="landing.html", context={"request": request})
 
     return templates.TemplateResponse(
         request=request,

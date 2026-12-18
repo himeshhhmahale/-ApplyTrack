@@ -1,0 +1,202 @@
+
+#actionCenter {
+    --ac-bg: #ffffff;
+    --ac-text: #172033;
+    --ac-muted: #64748b;
+    --ac-border: #e2e8f0;
+    --ac-soft: #f8fafc;
+
+    background: var(--ac-bg);
+    color: var(--ac-text);
+    border: 1px solid var(--ac-border);
+    border-radius: 22px;
+    padding: 26px;
+    margin: 24px 0;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+}
+
+#actionCenter * {
+    box-sizing: border-box;
+}
+
+body.dark #actionCenter,
+body.dark-mode #actionCenter,
+html.dark #actionCenter,
+[data-theme="dark"] #actionCenter {
+    --ac-bg: #111827;
+    --ac-text: #f1f5f9;
+    --ac-muted: #94a3b8;
+    --ac-border: #293548;
+    --ac-soft: #0d1524;
+}
+
+#actionCenter .ac-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+#actionCenter .ac-label {
+    color: #818cf8;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+#actionCenter h2 {
+    margin: 0;
+    font-size: 25px;
+    color: var(--ac-text);
+}
+
+#actionCenter p {
+    margin: 6px 0 0;
+    color: var(--ac-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#actionCenter #acRefresh,
+#actionCenter #acMore {
+    background: var(--ac-soft);
+    border: 1px solid var(--ac-border);
+    color: var(--ac-text);
+    padding: 11px 17px;
+    border-radius: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#actionCenter .ac-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+#actionCenter .ac-stat {
+    background: var(--ac-soft);
+    border: 1px solid var(--ac-border);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+#actionCenter .ac-stat span {
+    font-size: 14px;
+    color: var(--ac-muted);
+}
+
+#actionCenter .ac-stat strong {
+    display: block;
+    font-size: 32px;
+    font-weight: 750;
+    margin-top: 10px;
+}
+
+#actionCenter .ac-red strong {
+    color: #f87171;
+}
+
+#actionCenter .ac-purple strong {
+    color: #818cf8;
+}
+
+#actionCenter .ac-orange strong {
+    color: #f59e0b;
+}
+
+#actionCenter .ac-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid var(--ac-border);
+}
+
+#actionCenter .ac-title {
+    font-size: 16px;
+    color: var(--ac-text);
+    overflow-wrap: anywhere;
+}
+
+#actionCenter .ac-description {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#actionCenter .ac-detail {
+    font-size: 13px;
+}
+
+#actionCenter .ac-badge {
+    font-size: 11px;
+    padding: 7px 12px;
+    font-weight: 700;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+#actionCenter .ac-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#actionCenter .ac-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+#actionCenter .ac-empty {
+    padding: 25px;
+    background: var(--ac-soft);
+    color: var(--ac-muted);
+    border-radius: 14px;
+    text-align: center;
+}
+
+#actionCenter #acMore {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#actionCenter [hidden] {
+    display: none !important;
+}
+
+@media(max-width:650px) {
+
+    #actionCenter {
+        padding: 18px;
+    }
+
+    #actionCenter .ac-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #actionCenter .ac-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+    }
+
+    #actionCenter .ac-stat strong {
+        font-size: 23px;
+        margin: 0;
+    }
+
+    #actionCenter .ac-task {
+        align-items: flex-start;
+    }
+
+    #actionCenter h2 {
+        font-size: 21px;
+    }
+}

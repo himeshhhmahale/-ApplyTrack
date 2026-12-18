@@ -36,3 +36,6 @@ tzdata==2026.6
 urllib3==2.8.0
 uvicorn==0.55.0
 wrapt==2.5.2
+
+pypdf==7.4.1
+python-docx==1.2.0

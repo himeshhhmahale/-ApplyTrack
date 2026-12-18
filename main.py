@@ -30,6 +30,8 @@ from models.session import UserSession
 # DATABASE INITIALIZATION
 # ==========================================
 
+from models.resume import Resume
+
 Base.metadata.create_all(bind=engine)
 
 # ==========================================
@@ -1152,3 +1154,27 @@ app.include_router(
         get_current_user
     )
 )
+
+
+# APPLYTRACK WORKSPACE ROUTER
+
+from workspace_routes import create_workspace_router
+
+app.include_router(
+    create_workspace_router(
+        get_db,
+        get_current_user,
+        check_origin
+    )
+)
+
+
+# Resume Intelligence API
+from resume_api import create_resume_router
+
+app.include_router(create_resume_router(
+    get_db,
+    get_current_user,
+    check_origin
+))
+

@@ -1,0 +1,384 @@
+
+/* APPLYTRACK DASHBOARD POLISH */
+
+:root {
+    --at-accent: #6366f1;
+    --at-radius: 18px;
+    --at-speed: 180ms;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: #6366f140;
+}
+
+main,
+.main-content,
+.dashboard-content,
+.content-area,
+.dashboard-grid,
+.stats-grid,
+.charts-grid {
+    min-width: 0;
+}
+
+/* SIDEBAR */
+
+.sidebar,
+aside.sidebar {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #64748b55 transparent;
+}
+
+.sidebar > *,
+.sidebar nav,
+.sidebar-footer,
+.sidebar-user,
+.user-profile,
+.user-info,
+.profile-info,
+.user-details {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.sidebar .user-info,
+.sidebar .profile-info,
+.sidebar .user-details {
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+.sidebar .user-email,
+.sidebar .profile-email,
+.sidebar .user-info p,
+.sidebar .user-details p,
+.sidebar .profile-info p {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.sidebar nav a,
+.sidebar nav button,
+.sidebar .nav-item,
+.sidebar .nav-link {
+    transition:
+        background-color var(--at-speed),
+        color var(--at-speed),
+        transform var(--at-speed);
+}
+
+.sidebar svg {
+    flex-shrink: 0;
+}
+
+/* DASHBOARD CARDS */
+
+.stat-card,
+.dashboard-card,
+.analytics-card,
+.chart-card,
+.status-card,
+.selection-rate-card {
+    min-width: 0;
+    border-radius: var(--at-radius);
+    transition:
+        transform var(--at-speed),
+        border-color var(--at-speed),
+        box-shadow var(--at-speed);
+}
+
+@media (hover: hover) {
+
+    .stat-card:hover,
+    .dashboard-card:hover,
+    .status-card:hover {
+        transform: translateY(-3px);
+        border-color: #6366f160;
+        box-shadow: 0 12px 30px rgba(15,23,42,.09);
+    }
+
+    .sidebar .nav-link:hover {
+        transform: translateX(3px);
+    }
+
+    button:not(:disabled):hover {
+        filter: brightness(1.05);
+    }
+}
+
+/* BUTTONS */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    transition:
+        background-color var(--at-speed),
+        box-shadow var(--at-speed),
+        filter var(--at-speed);
+}
+
+button:disabled {
+    opacity: .6;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+    max-width: 100%;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* TABLES */
+
+.table-container,
+.table-wrapper,
+.applications-table-wrapper,
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #64748b66 transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+table tbody tr {
+    transition: background-color .18s ease;
+}
+
+table tbody tr:hover {
+    background-color: #6366f109;
+}
+
+table td {
+    vertical-align: middle;
+}
+
+.notes-cell {
+    overflow-wrap: anywhere;
+}
+
+/* CHARTS */
+
+.chart-container {
+    position: relative;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+/* SCROLLBARS */
+
+.sidebar::-webkit-scrollbar,
+.table-container::-webkit-scrollbar,
+.table-wrapper::-webkit-scrollbar,
+#resumeDialog::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.table-container::-webkit-scrollbar-thumb,
+.table-wrapper::-webkit-scrollbar-thumb,
+#resumeDialog::-webkit-scrollbar-thumb {
+    background: #64748b66;
+    border-radius: 20px;
+}
+
+/* DARK MODE */
+
+body.dark .stat-card:hover,
+body.dark-mode .stat-card:hover,
+[data-theme="dark"] .stat-card:hover,
+html.dark .stat-card:hover {
+    border-color: #818cf880;
+    box-shadow: 0 12px 30px #00000030;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 16px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-grid {
+        grid-template-columns: repeat(
+            auto-fit,minmax(140px,1fr)
+        );
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .stat-card,
+    .dashboard-card,
+    .chart-card,
+    .panel {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .filters,
+    .filter-bar,
+    .form-grid {
+        gap: 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters input,
+    .filters select,
+    .filter-bar input,
+    .filter-bar select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .filters,
+    .filter-bar {
+        flex-wrap: wrap;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .recent-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .status-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    #resumeDialog {
+        width: 95vw;
+        max-height: 90dvh;
+        padding: 18px;
+    }
+
+    #resumeDialog .r-row {
+        flex-wrap: wrap;
+    }
+
+    #resumeDialog .iv-controls {
+        flex-wrap: wrap;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 420px) {
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card,
+    .dashboard-card,
+    .panel {
+        padding: 15px;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #resumeDialog .r-stats {
+        grid-template-columns: 1fr;
+    }
+
+    #actionCenter .ac-header {
+        flex-wrap: wrap;
+    }
+
+    #actionCenter .ac-task {
+        flex-wrap: wrap;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

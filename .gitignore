@@ -36,3 +36,11 @@ Thumbs.db
 main_backup_step42.txt
 
 api_review.txt
+
+!.env.example
+*.db-*
+*.bak
+*.backup-*
+backups/
+secret.key
+.pytest_cache/

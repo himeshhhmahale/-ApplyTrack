@@ -1,96 +1,209 @@
-﻿# ApplyTrack - Job & Internship Application Tracker
+<div align="center">
 
-ApplyTrack is a full-stack web application designed to help
-students and job seekers organize, manage and track their
-job and internship applications.
+# ApplyTrack 2.0
+
+### Your career. In your control.
+
+A full-stack career management platform for organizing applications,
+discovering skill gaps and preparing for interviews.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
+
+[**Live Website**](https://applytrack-qbbk.onrender.com/) ?
+[Explore Features](#features) ?
+[Installation](#installation)
+
+</div>
+
+---
+
+## About the Project
+
+Managing multiple job applications across spreadsheets, emails
+and different career portals can become difficult.
+
+ApplyTrack brings application tracking, resume analysis,
+interview preparation and career analytics into one workspace.
+
+It helps students, graduates and professionals understand
+their progress and decide what to do next.
 
 ## Features
 
-- User registration and login
-- Password hashing and session authentication
-- User-specific application management
-- Add, edit and delete applications
-- Application status tracking
-- Applied dates and personal notes
-- Interactive dashboard
-- Application analytics and charts
-- Selection rate tracking
-- Search, filter and sorting
-- CSV export
-- Responsive user interface
+| Module | Functionality |
+|---|---|
+| Dashboard | Application statistics and progress overview |
+| Application Workspace | Create, edit, search and manage applications |
+| Kanban Board | Drag-and-drop recruitment stage management |
+| Resume Intelligence | PDF and DOCX skill extraction |
+| Job Compatibility | Skill overlap scoring and missing skills |
+| Interview Studio | Personalized practice questions and guidance |
+| Action Center | Follow-up suggestions and daily priorities |
+| Interview Calendar | Interview scheduling and organization |
+| Career Analytics | Visual application insights |
+| Data Export | CSV downloads |
+| Authentication | Password hashing and session management |
+| Personalization | Light and dark themes |
+
+## Product Screenshots
+
+### Dashboard and Action Center
+
+![Dashboard and Action Center](docs/screenshots/dashboard.png)
+
+### Application Kanban Board
+
+![Application Kanban Board](docs/screenshots/kanban.png)
+
+### Resume Intelligence Lab
+
+![Resume Intelligence Lab](docs/screenshots/resume.png)
+
+### Job Compatibility Analysis
+
+![Job Compatibility Analysis](docs/screenshots/matching.png)
+
+### Interview Preparation Studio
+
+![Interview Preparation Studio](docs/screenshots/interview.png)
 
 ## Technology Stack
 
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Chart.js
-- Jinja2
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| ORM | SQLAlchemy |
+| Database | SQLite, PostgreSQL |
+| Templates | Jinja2 |
+| Resume Processing | pypdf, python-docx |
+| Application Server | Uvicorn |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-### Backend
-- Python
-- FastAPI
-- Uvicorn
-- SQLAlchemy
+## System Architecture
 
-### Database
-- SQLite
+```mermaid
+flowchart TD
+    A[User] --> B[Web Interface]
+    B --> C[FastAPI Backend]
+    C --> D[Authentication and Sessions]
+    C --> E[Application Management]
+    C --> F[Resume Processing]
+    C --> G[Interview Management]
+    D --> H[SQLAlchemy]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[(SQLite - Local)]
+    H --> J[(PostgreSQL - Production)]
+    B --> K[Job Matching and Interview Practice]
+```
+
+## Resume Intelligence
+
+ApplyTrack extracts readable text from uploaded resumes
+and identifies recognized technical and professional skills.
+
+Users can compare their detected skills with a job description.
+
+### Example
+
+| Metric | Result |
+|---|---:|
+| Recognized job skills | 10 |
+| Matched skills | 7 |
+| Missing skills | 3 |
+| Compatibility score | 70% |
+
+The compatibility percentage measures keyword overlap.
+It does not predict hiring decisions or ATS acceptance.
 
 ## Installation
 
-Install the required dependencies:
+### 1. Clone the repository
 
 ```bash
+git clone -b applytrack-v2 https://github.com/himeshhhmahale/-ApplyTrack.git
+cd ./-ApplyTrack
+```
+
+### 2. Create a virtual environment
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-Configure a session secret in PowerShell:
+### 4. Start the local server on Windows
 
 ```powershell
-$env:APPLYTRACK_SECRET_KEY = (python -c "import secrets; print(secrets.token_hex(32))")
+python start_local.py
 ```
 
-Start the application:
+### 5. Open the application
 
-```bash
-python -m uvicorn main:app --reload
-```
+http://127.0.0.1:8003/
 
-Open http://127.0.0.1:8000 in your browser.
+## Environment Configuration
 
-## Application Statuses
+| Variable | Purpose |
+|---|---|
+| DATABASE_URL | Database connection |
+| APPLYTRACK_SECRET_KEY | Application secret key |
 
-- Applied
-- Assessment
-- Interview
-- Selected
-- Rejected
+Keep production credentials outside the repository.
 
-## Security Features
+## Engineering Highlights
 
-- Argon2 password hashing
-- Signed session cookies
-- Protected API endpoints
-- User-specific data access
-- Input validation
-- Request origin checks
+- REST API development
+- Relational database modeling
+- User-specific application records
+- Database indexing
+- Document parsing
+- Session-based authentication
+- Client-side data visualization
+- Cloud deployment
+- Automated project checks
 
-## Project Objective
+## Current Limitations
 
-To simplify the job application process by providing a
-centralized platform for tracking career opportunities
-and monitoring application progress.
+- Resume analysis uses a predefined skill library.
+- Scanned PDFs require additional OCR support.
+- Interview practice answers are temporary.
+- Follow-up recommendations use application dates and statuses.
 
-## Future Enhancements
+## Future Improvements
 
 - Email reminders
-- Interview scheduling
-- Resume management
-- Advanced analytics
-- Password recovery
+- OCR-based document processing
+- Expanded interview question library
+- Persistent interview practice history
+- Advanced resume comparison
+- Calendar integrations
 
-## Project Status
+## Author
 
-Local development completed.
-Production security review and deployment pending.
+**Himesh Mahale**
+
+[GitHub Profile](https://github.com/himeshhhmahale)
+
+---
+
+<div align="center">
+
+Built to make the job search more organized and actionable.
+
+**ApplyTrack 2.0**
+
+</div>

@@ -37,7 +37,7 @@
 
         <div class="r-drop" id="rDrop">
             <h3>Drop your resume here</h3>
-            <p class="r-muted">PDF or DOCX ? Maximum 5 MB</p>
+            <p class="r-muted">PDF or DOCX &middot; Maximum 5 MB</p>
 
             <input type="file" id="rFile" accept=".pdf,.docx" hidden>
 
@@ -157,7 +157,7 @@
                     createElement(
                         'p',
                         'r-muted',
-                        size + ' KB ? ' + date + ' ? ' +
+                        size + ' KB - ' + date + ' - ' +
                         (resume.skills || []).length + ' skills'
                     )
                 );
